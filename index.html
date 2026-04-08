@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Mistério Investigativo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TELA DE SELEÇÃO DE CASO
+══════════════════════════════════════════ -->
+<div id="screen-case-select">
+  <div class="case-select-title">🎭 Jogo de Mistério Investigativo</div>
+  <p class="case-select-subtitle">Escolha o caso para começar a investigação</p>
+  
+  <div class="case-grid" id="case-grid">
+    <!-- Cases serão renderizados via JavaScript -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA INICIAL (DO CASO SELECIONADO)
+══════════════════════════════════════════ -->
+<div id="screen-intro" style="display: none;">
+  <div class="title-deco">✦ CASO ✦</div>
+  <h1 class="main-title">A Última Noite<br>na Mansão</h1>
+  <p class="subtitle">Caso #1 — Subtítulo</p>
+
+  <div class="intro-card">
+    <p>Intro do caso...</p>
+  </div>
+
+  <div class="badge-row">
+    <div class="badge"><span>👥</span> 4 jogadores</div>
+    <div class="badge"><span>⏱</span> ~90 minutos</div>
+    <div class="badge"><span>🧩</span> Puzzles variados</div>
+    <div class="badge"><span>🤝</span> Cooperativo</div>
+  </div>
+
+  <div style="margin-bottom:1.5rem; text-align:center;">
+    <p style="color:var(--text2); font-size:.9rem; margin-bottom:.75rem;">
+      ⚠️ Antes de começar, imprima os <strong style="color:var(--gold)">Materiais Físicos</strong> disponíveis na pasta do jogo.
+    </p>
+  </div>
+
+  <button class="btn" onclick="startGame()">INICIAR INVESTIGAÇÃO</button>
+  
+  <div style="margin-top: 2rem;">
+    <button class="btn-outline" onclick="restartGame()">← Voltar e escolher outro caso</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA DO JOGO
+══════════════════════════════════════════ -->
+<div id="screen-game" style="display: none;">
+  <header>
+    <div class="logo">🔍 BLACKWOOD</div>
+    <div class="header-center">
+      <div id="phase-indicator">FASE 1 — INVESTIGAÇÃO</div>
+    </div>
+    <div style="display:flex;gap:.75rem;align-items:center;">
+      <div id="timer-display">90:00</div>
+      <button class="btn-outline btn-sm" onclick="openHints()">💡 Dicas</button>
+    </div>
+  </header>
+
+  <div class="game-tabs">
+    <button class="tab-btn active" onclick="switchTab('cenas')" id="tab-cenas">🗺 Locais</button>
+    <button class="tab-btn" onclick="switchTab('pistas')" id="tab-pistas">🔎 Pistas <span class="badge-count" id="clue-count">0</span></button>
+    <button class="tab-btn" onclick="switchTab('suspeitos')" id="tab-suspeitos">👤 Suspeitos</button>
+    <button class="tab-btn" onclick="switchTab('acusacao')" id="tab-acusacao">⚖️ Acusação</button>
+  </div>
+
+  <div class="game-content">
+
+    <!-- TAB: LOCAIS / CENAS -->
+    <div class="tab-panel active" id="panel-cenas">
+      <div class="narration" id="main-narration">
+        Bem-vindos à investigação. O corpo foi encontrado às 23h47. Cada local pode guardar pistas vitais — examinem com cuidado.
+      </div>
+
+      <div class="section-title">Locais para Investigar</div>
+      <div class="scene-grid" id="scene-grid"></div>
+
+      <div style="margin-top:1.5rem;">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:0%"></div></div>
+        <div class="progress-label" id="progress-label">Investigação: 0 de 5 locais visitados</div>
+      </div>
+    </div>
+
+    <!-- TAB: PISTAS -->
+    <div class="tab-panel" id="panel-pistas">
+      <div class="section-title">Pistas Coletadas</div>
+      <div class="clue-grid" id="clue-grid">
+        <p class="empty-state">Nenhuma pista coletada ainda.<br>Investigue os locais para encontrar evidências.</p>
+      </div>
+    </div>
+
+    <!-- TAB: SUSPEITOS -->
+    <div class="tab-panel" id="panel-suspeitos">
+      <div class="section-title">Suspeitos</div>
+      <div class="narration">Todas as pessoas presentes na cena do crime. Cada uma tem um motivo — e cada uma tem um alibi.</div>
+      <div class="suspect-grid" id="suspect-grid"></div>
+    </div>
+
+    <!-- TAB: ACUSAÇÃO -->
+    <div class="tab-panel" id="panel-acusacao">
+      <div id="accusation-panel">
+        <!-- Conteúdo renderizado via JavaScript -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA DE REVELAÇÃO FINAL
+══════════════════════════════════════════ -->
+<div id="screen-reveal" style="display: none; background:radial-gradient(ellipse at center, #1a1208 0%, #0d0d0d 70%);">
+  <div class="reveal-card">
+    <div class="reveal-title" id="reveal-title">🔍 O Caso está Encerrado</div>
+    <div class="reveal-result" id="reveal-result"></div>
+    <div class="reveal-story" id="reveal-story"></div>
+    <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <button class="btn" onclick="restartGame()">Escolher Outro Caso</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: CENA / INVESTIGAÇÃO
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="scene-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('scene-modal')">✕</button>
+    <div class="modal-title" id="scene-modal-title"></div>
+    <div class="modal-subtitle" id="scene-modal-subtitle"></div>
+    <div id="scene-modal-content"></div>
+  </div>
+</div>
+
+<!-- MODAL: DICAS -->
+<div class="modal-overlay" id="hints-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('hints-modal')">✕</button>
+    <div class="modal-title">💡 Sistema de Dicas</div>
+    <div class="modal-subtitle">Clique em uma dica para revelá-la. Use com moderação!</div>
+    <ul class="hint-list" id="hint-list"></ul>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script src="js/dados/caso_blackwood.js"></script>
+<script src="js/dados/caso_hotel.js"></script>
+<script src="js/dados/caso_hospital.js"></script>
+<script src="js/acusacao.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/jogo.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  renderCaseSelection();
+  
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(modal => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

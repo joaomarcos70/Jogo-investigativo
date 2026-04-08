@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regras do Jogo - Jogo de Mistério Investigativo</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.5cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #333;
+      background: white;
+      max-width: 21cm;
+      margin: 0 auto;
+      padding: 1.5cm;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 3px double #333;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header h1 {
+      font-size: 24pt;
+      margin-bottom: 0.3rem;
+      letter-spacing: 2px;
+    }
+
+    .header .subtitle {
+      font-style: italic;
+      color: #666;
+    }
+
+    h2 {
+      font-size: 14pt;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      border-left: 4px solid #333;
+      padding-left: 0.5rem;
+    }
+
+    h3 {
+      font-size: 12pt;
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      margin-bottom: 0.5rem;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    .box {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin: 1rem 0;
+      background: #f9f9f9;
+    }
+
+    .box.warning {
+      border-color: #c00;
+      background: #fff5f5;
+    }
+
+    .box.tip {
+      border-color: #00c;
+      background: #f5f5ff;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .two-columns > div {
+      flex: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    .page-break {
+      page-break-after: always;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ccc;
+      text-align: center;
+      font-style: italic;
+      color: #666;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔍 JOGO DE MISTÉRIO INVESTIGATIVO</h1>
+  <p class="subtitle">Regras Completas do Jogo</p>
+</div>
+
+<!-- SEÇÃO 1: OBJETIVO -->
+<h2>🎯 OBJETIVO DO JOGO</h2>
+
+<p>O <strong>Jogo de Mistério Investigativo</strong> é um jogo cooperativo onde os jogadores assumem o papel de detetives que devem resolver um assassinato. Os participantes têm <strong>90 minutos</strong> para examinar evidências, resolver puzzles, interrogar suspeitos e fazer a acusação final.</p>
+
+<div class="box warning">
+  <strong>⚠️ AVISO IMPORTANTE:</strong> O jogo só pode ser vencido se os jogadores identificarem corretamente o assassino. Cada caso tem apenas UM culpado verdadeiro. Uma acusação incorreta encerra o jogo imediatamente.
+</div>
+
+<!-- SEÇÃO 2: PREPARAÇÃO -->
+<h2>📋 PREPARAÇÃO</h2>
+
+<h3>Materiais Necessários</h3>
+
+<div class="two-columns">
+  <div>
+    <h3>Digitais ( nesta pasta )</h3>
+    <ul>
+      <li>Este documento de regras</li>
+      <li>Envelopes de materiais impressos (A-E ou conforme o caso)</li>
+      <li>Tabuleiro de pistas (opcional)</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Não Inclusos</h3>
+    <ul>
+      <li>Canetas e papéis para anotações</li>
+      <li>Relógio ou timer (opcional - o jogo tem timer)</li>
+      <li>Uma mesa grande para spread dos materiais</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Preparação da Mesa</h3>
+<ol>
+  <li>Imprima todos os materiais disponíveis nos envelopes</li>
+  <li>Distribua os materiais pelo centro da mesa</li>
+  <li>Cada jogador deve ter espaço para anotações</li>
+  <li>Escolham juntos qual caso jogar (ou escolham "Mistério Aleatório")</li>
+</ol>
+
+<!-- SEÇÃO 3: MECÂNICAS -->
+<h2>⚙️ MECÂNICAS DO JOGO</h2>
+
+<h3>A Interface do Jogo</h3>
+
+<p>O jogo é composto por <strong>4 abas principais</strong>:</p>
+
+<table>
+  <tr>
+    <th>📍</th>
+    <th>Locais</th>
+    <td>Investigue os 5 cenários do crime. Cada local contém evidências e puzzles.</td>
+  </tr>
+  <tr>
+    <th>🔎</th>
+    <th>Pistas</th>
+    <td>Visualize todas as evidências coletadas durante a investigação.</td>
+  </tr>
+  <tr>
+    <th>👤</th>
+    <th>Suspeitos</th>
+    <td>Veja os perfis de todos os suspeitos, seus alibis e motivos.</td>
+  </tr>
+  <tr>
+    <th>⚖️</th>
+    <th>Acusação</th>
+    <td>Faça a acusação final. Uma chance só — escolha com cuidado!</td>
+  </tr>
+</table>
+
+<h3>Sistema de Timer</h3>
+<p>O jogo possui um timer de <strong>90 minutos</strong> que começa quando você clica em "Iniciar Investigação". Use o tempo sabiamente:</p>
+<ul>
+  <li>Cada local leva em média 10-15 minutos para investigar completamente</li>
+  <li>Puzzles podem consumir tempo extra se forem difíceis</li>
+  <li>O timer fica vermelho quando restam 5 minutos</li>
+</ul>
+
+<div class="box tip">
+  <strong>💡 DICA:</strong> Não é obrigatório investigar todos os locais antes de acusar, mas é altamente recomendado para não cometer erros.
+</div>
+
+<!-- QUEBRA DE PÁGINA -->
+<div class="page-break"></div>
+
+<!-- SEÇÃO 4: INVESTIGAÇÃO -->
+<h2>🔍 COMO INVESTIGAR</h2>
+
+<h3>Investigando um Local</h3>
+<ol>
+  <li>Clique em um local na aba "Locais"</li>
+  <li>Leia a narração com atenção — ela contém pistas importantes</li>
+  <li>Clique em cada evidência para examiná-la</li>
+  <li>Algumas evidências requerem resolução de puzzles</li>
+</ol>
+
+<h3>Tipos de Evidências</h3>
+<ul>
+  <li><strong>Evidências Simples:</strong> Clique para coletar diretamente</li>
+  <li><strong>Puzzles:</strong> Requerem resposta correta baseada nos materiais impressos</li>
+</ul>
+
+<h3>Sobre os Puzzles</h3>
+<p>Cada puzzle menciona um <strong>Envelope específico</strong> que deve ser impresso e utilizado. Os puzzles testam:</p>
+<ul>
+  <li>Capacidade de decodificação (cifras, códigos)</li>
+  <li>Análise de documentos</li>
+  <li>Raciocínio lógico</li>
+  <li>Observação detalhada</li>
+</ul>
+
+<div class="box warning">
+  <strong>⚠️ IMPORTANTE:</strong> Os puzzles só podem ser resolvidos com os materiais impressos correspondentes. Não é possível responder corretamente sem eles.
+</div>
+
+<h3>Sistema de Dicas</h3>
+<p>Cada caso possui <strong>6 dicas</strong> que podem ser reveladas durante o jogo. Para acessá-las:</p>
+<ol>
+  <li>Clique no botão "💡 Dicas" no canto superior direito</li>
+  <li>Escolha qual dica revelar (clique nela)</li>
+  <li>As dicas variam de diretas a spoilers — use com moderação!</li>
+</ol>
+
+<!-- SEÇÃO 5: SUSPEITOS -->
+<h2>👤 INTERROGANDO SUSPEITOS</h2>
+
+<p>Na aba "Suspeitos", você encontra o perfil de cada pessoa presente na cena do crime:</p>
+
+<ul>
+  <li><strong>Nome e Papel:</strong> Quem são e qual sua relação com a vítima</li>
+  <li><strong>Descrição:</strong> Informações sobre personalidade e histórico</li>
+  <li><strong>Alibi:</strong> O que eles afirmam estar fazendo na hora do crime</li>
+  <li><strong>Motivo:</strong> Por que eles teriam interesse na morte da vítima</li>
+  <li><strong>Contradição:</strong> Uma pista que contradiz seu alibi</li>
+</ul>
+
+<div class="box tip">
+  <strong>💡 DICA:</strong> Procure conexões entre suspeitos. Crimes complexos raramente são cometidos por uma única pessoa.
+</div>
+
+<!-- SEÇÃO 6: ACUSAÇÃO -->
+<h2>⚖️ FAZENDO A ACUSAÇÃO</h2>
+
+<h3>O Sistema de Acusação Flexível</h3>
+
+<p>Ao contrário de outros jogos, aqui você <strong>digita livremente</strong> o nome do assassino. O sistema aceita:</p>
+
+<table>
+  <tr>
+    <th>Você pode digitar...</th>
+    <th>Exemplo</th>
+    <th>O sistema reconhece como...</th>
+  </tr>
+  <tr>
+    <td>Nome completo</td>
+    <td>Maria Silva</td>
+    <td>Maria Silva</td>
+  </tr>
+  <tr>
+    <td>Primeiro nome</td>
+    <td>Maria</td>
+    <td>Maria Silva</td>
+  </tr>
+  <tr>
+    <td>Sobrenome</td>
+    <td>Silva</td>
+    <td>Maria Silva</td>
+  </tr>
+  <tr>
+    <td>Profissão</td>
+    <td>Enfermeira</td>
+    <td>Maria Silva (enfermeira)</td>
+  </tr>
+  <tr>
+    <td>Com ou sem acento</td>
+    <td>Joao / João</td>
+    <td>João</td>
+  </tr>
+  <tr>
+    <td>Maiúsculas ou minúsculas</td>
+    <td>MARIA / maria</td>
+    <td>Maria Silva</td>
+  </tr>
+</table>
+
+<div class="box warning">
+  <strong>⚠️ ÚLTIMA CHANCE:</strong> Após fazer a acusação, não há volta. Discuta com seu grupo antes de confirmar!
+</div>
+
+<!-- QUEBRA DE PÁGINA -->
+<div class="page-break"></div>
+
+<!-- SEÇÃO 7: CASOS -->
+<h2>🎭 OS CASOS</h2>
+
+<h3>Caso 1: A Última Noite na Mansão Blackwood</h3>
+<p><strong>Cenário:</strong> Mansão do joalheiro Eduardo Blackwood</p>
+<p><strong>Vítima:</strong> Eduardo Blackwood, joalheiro renomado</p>
+<p><strong>Suspeitos:</strong> 4 pessoas (secretária, sócio, esposa, chef)</p>
+<p><strong>Dificuldade:</strong> Média</p>
+
+<h3>Caso 2: O Assassinato no Grand Hotel</h3>
+<p><strong>Cenário:</strong> Hotel cinco estrelas</p>
+<p><strong>Vítima:</strong> Conde Victor Mendes, magnata do café</p>
+<p><strong>Suspeitos:</strong> 5 pessoas (filha, advogado, sócio, governanta, chef)</p>
+<p><strong>Dificuldade:</strong> Alta</p>
+
+<h3>Caso 3: O Assassinato no Hospital Santa Luzia</h3>
+<p><strong>Cenário:</strong> Hospital particular</p>
+<p><strong>Vítima:</strong> Dr. Ricardo Fonseca, diretor do hospital</p>
+<p><strong>Suspeitos:</strong> 6 pessoas (chefe de suprimentos, médica, conselheiro, enfermeira, segurança, operador)</p>
+<p><strong>Dificuldade:</strong> Muito Alta</p>
+
+<h3>Caso Especial: Mistério Aleatório</h3>
+<p>Escolha esta opção para jogar um caso randomizado. O jogo escolherá automaticamente qual caso você enfrentará — surpresas garantidas!</p>
+
+<!-- SEÇÃO 8: DICAS GERAIS -->
+<h2>🎯 ESTRATÉGIAS E DICAS</h2>
+
+<h3>Para Iniciantes</h3>
+<ul>
+  <li>Investigue TODOS os locais antes de acusar</li>
+  <li>Colete todas as evidências possíveis</li>
+  <li>Use as dicas quando ficarem travados</li>
+  <li>Discutam em grupo antes de tomar decisões</li>
+</ul>
+
+<h3>Para Jogadores Experientes</h3>
+<ul>
+  <li>Tente resolver puzzles sem usar materiais primeiro</li>
+  <li>Estabeleçam um tempo limite por local</li>
+  <li>Façam anotações detalhadas</li>
+  <li>Procurem conexões entre as pistas</li>
+</ul>
+
+<h3>Sinais de um Bom Suspeito</h3>
+<ul>
+  <li>Tem motivo claro para querer a morte da vítima</li>
+  <li>Tem acesso ao local/método do crime</li>
+  <li>Tem uma contradição entre seu alibi e as evidências</li>
+  <li>Se conecta com outro suspeito (cumplicidade)</li>
+</ul>
+
+<!-- SEÇÃO 9: GLOSSÁRIO -->
+<h2>📖 GLOSSÁRIO</h2>
+
+<table>
+  <tr>
+    <th>Termo</th>
+    <th>Significado</th>
+  </tr>
+  <tr>
+    <td>Alibi</td>
+    <td>Prova de que alguém estava em outro lugar quando o crime ocorreu</td>
+  </tr>
+  <tr>
+    <td>Cúmplice</td>
+    <td>Pessoa que ajuda o assassino principal a cometer o crime</td>
+  </tr>
+  <tr>
+    <td>Evidência</td>
+    <td>Qualquer prova ou pista encontrada na cena do crime</td>
+  </tr>
+  <tr>
+    <td>Puzzle</td>
+    <td>Enigma que requer materiais impressos para ser resolvido</td>
+  </tr>
+  <tr>
+    <td>Spoiler</td>
+    <td>Dica que revela diretamente a solução ou parte importante do caso</td>
+  </tr>
+  <tr>
+    <td>Timer</td>
+    <td>Contador de tempo que limita a duração do jogo</td>
+  </tr>
+</table>
+
+<!-- RODAPÉ -->
+<div class="footer">
+  <p>Jogo de Mistério Investigativo — Regras v1.0</p>
+  <p>Imprima este documento para jogar offline com sua mesa</p>
+</div>
+
+</body>
+</html>
