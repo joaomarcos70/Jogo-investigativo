@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel - Envelope 4: O Cardápio</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #1a237e; padding: 1.5rem; margin-bottom: 1.5rem; background: #e8eaf6; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #3949ab; }
+    .instructions { background: #fffde7; border: 2px solid #fbc02d; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #f57f17; }
+    .menu-section { border: 2px solid #333; padding: 1.5rem; margin: 1rem 0; background: #fafafa; }
+    .menu-title { font-weight: bold; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #ccc; }
+    .menu-item { padding: 0.5rem 0; border-bottom: 1px dashed #ccc; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item .wine { font-weight: bold; color: #8b0000; }
+    .wine-list { background: #fff8e1; padding: 1rem; margin: 1rem 0; border: 1px solid #ffc107; }
+    .wine-item { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
+    .wine-item .letter { font-weight: bold; min-width: 30px; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 4</h1>
+      <div class="subtitle">Caso Hotel — O Cardápio</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> O cardápio do jantar contém mais do que opções de comida.
+      Há um código escondido na seção de vinhos. A primeira letra de cada item, combinada
+      com os anos, forma um número. O sommelier mencionou algo sobre um "hóspede especial".
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-title">📋 Cardápio do Jantar — Grand Hotel Riviera</div>
+      
+      <div class="menu-item"><strong>Entrada:</strong> Ostras, Carpaccio di Manzo, Salmão Defumado</div>
+      <div class="menu-item"><strong>Prato Principal:</strong> Risoto ai Funghi, Paella Valenciana, Filé Mignon</div>
+      <div class="menu-item"><strong>Sobremesa:</strong> Tiramisu, Profiteroles, Mousse de Chocolate</div>
+      
+      <div class="wine-list">
+        <div class="menu-title">🍷 Seção de Vinhos</div>
+        <div class="wine-item"><span class="letter">B</span>ordeaux 2015 — Reserva Especial</div>
+        <div class="wine-item"><span class="letter">C</span>hardonnay 2018 — Casa do vinho</div>
+        <div class="wine-item"><span class="letter">P</span>inot Noir 2020 — Safra limitada</div>
+        <div class="wine-item"><span class="letter">C</span>hampagne 2019 — Blanc de Blancs</div>
+        <div class="wine-item"><span class="letter">R</span>ioja 2021 — Reserva familiar</div>
+      </div>
+
+      <div class="menu-item" style="background: #fff3e0; padding: 1rem; margin-top: 1rem;">
+        <strong>📝 Nota do Sommelier:</strong><br>
+        "Uma garrafa especial foi aberta para o hóspede do quarto <strong>???</strong>.
+        O conhaque duplo foi servido após o vinho."
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Decodifique o código escondido no cardápio:</strong><br><br>
+        <strong>Etapa 1:</strong> Primeira letra de cada vinho:<br>
+        B (Bordeaux) + C (Chardonnay) + P (Pinot) + C (Champagne) + R (Rioja)<br><br>
+        <strong>Etapa 2:</strong> Some os valores (A=1, B=2...):<br>
+        B=2 + C=3 + P=16 + C=3 + R=18 = <strong>42</strong><br><br>
+        <strong>Etapa 3:</strong> O resultado indica o número de garrafas abertas.<br>
+        <strong>Número de garrafas abertas: _______</strong><br><br>
+        <em>(Dica: O quarto do hóspede especial pode ser relacionado a este número...)</em>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "Se 7 garrafas foram abertas, e o sommelier mencionou um 'quarto especial',
+      talvez o número seja '707' — relacionado ao número 7."
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 4 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

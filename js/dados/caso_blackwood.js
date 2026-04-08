@@ -4,7 +4,7 @@ const casoBlackwood = {
   subtitulo: 'Caso #1 — O Joalheiro Morto',
   icon: '🏛️',
   intro: `Era uma noite de tempestade quando o renomado joalheiro <strong>Eduardo Blackwood</strong> foi encontrado morto em seu escritório, horas após um jantar íntimo com convidados próximos. A porta estava trancada por dentro. O cofre, aberto e vazio. E quatro pessoas estavam na mansão naquela noite — cada uma com um segredo. Vocês são detetives chamados ao local. Têm <strong>90 minutos</strong> para examinar as evidências, resolver os enigmas e apontar o culpado.`,
-  
+
   vitima: {
     nome: 'Eduardo Blackwood',
     role: 'Joalheiro renomado, 62 anos',
@@ -15,6 +15,10 @@ const casoBlackwood = {
     jogadores: '4 jogadores',
     duracao: '~90 minutos',
     dificuldade: 'Média'
+  },
+
+  qrHint: {
+    text: `"Eduardo sempre admirou a história romana. Sua filha Helena herdou essa paixão. O general que conquistou a Gália usava códigos que desafiaram o tempo por séculos..."`
   },
 
   locales: [
@@ -30,30 +34,35 @@ const casoBlackwood = {
           icon: '🍷',
           name: 'Copo de vinho semivazio',
           desc: 'Um copo de tinto estava sobre a mesa. Há uma leve névoa esbranquiçada no fundo do cálice.',
-          tag: '→ Sugere que algo foi dissolvido no vinho',
-          puzzle: null
+          tag: '→ Algo foi dissolvido no vinho',
+          puzzle: null,
+          collected: false
         },
         {
           id: 'carta_rasgada',
           icon: '📄',
           name: 'Carta rasgada no lixeiro',
-          desc: 'Pedaços de papel. Quando remontados, revelam uma mensagem parcial: "...sei tudo sobre o acordo. Se você não..."',
-          tag: '→ Alguém estava ameaçando a vítima',
+          desc: 'Pedaços de papel. Quando remontados, revelam uma mensagem parcial.',
+          tag: '→ Eduardo guardava um livro sobre plantas venenosas da Roma antiga...',
           puzzle: {
-            label: 'PUZZLE — CARTA RASGADA',
-            question: 'Os pedaços da carta formam uma data. Usando o material impresso (Envelope A — Carta Rasgada), monte os fragmentos e descubra: em que mês foi assinado o acordo secreto? (responda em português, ex: "março")',
-            answers: ['fevereiro', 'fev'],
+            id: 'puzzle_1',
+            label: 'PUZZLE — A CARTA FRAGMENTADA',
+            question: 'Usando os fragmentos do material impresso (Envelope 1), monte a mensagem na ordem correta. Qual é a palavra-chave que aparece quando os fragmentos são organizados?',
+            answers: ['plantas', 'planta', 'romana', 'romano', 'venenosas', 'venenosa'],
             hint: 'Os fragmentos têm números no verso que indicam a ordem.',
-            successMsg: 'Correto! O acordo foi fechado em fevereiro — dois meses antes da morte.'
-          }
+            successMsg: 'Correto! A carta menciona um tratado sobre plantas venenosas da Roma antiga.',
+            qrPiece: true
+          },
+          collected: false
         },
         {
           id: 'cofre_aberto',
           icon: '🔓',
           name: 'Cofre arrombado',
-          desc: 'O cofre atrás do quadro está aberto. Dentro, apenas um recibo amassado de um depósito de R$250.000 feito há 3 semanas.',
+          desc: 'O cofre atrás do quadro está aberto. Dentro, apenas um recibo amassado de um depósito de R$250.000.',
           tag: '→ As joias (valor estimado: R$1,2M) desapareceram',
-          puzzle: null
+          puzzle: null,
+          collected: false
         }
       ]
     },
@@ -70,21 +79,25 @@ const casoBlackwood = {
           name: 'Nota dobrada no guardanapo',
           desc: 'Escondida no guardanapo da cadeira de Helena: "Ele sabe. Esta noite é a última chance. — M."',
           tag: '→ Quem é "M"? Alguém planejava agir naquela noite',
-          puzzle: null
+          puzzle: null,
+          collected: false
         },
         {
           id: 'cadeira_virada',
           icon: '🪑',
           name: 'Cadeira virada e arranhão no piso',
-          desc: 'A cadeira pertence ao lugar de Theo. O arranhão no piso de madeira tem 47 cm de comprimento, indicando que foi puxada com muita força.',
+          desc: 'A cadeira pertence ao lugar de Theo. O arranhão no piso de madeira tem 47 cm de comprimento.',
           tag: '→ Theo saiu abruptamente da mesa',
           puzzle: {
+            id: 'puzzle_2',
             label: 'PUZZLE — SEQUÊNCIA DE SAÍDAS',
-            question: 'Usando as fichas de horário (Envelope B — Fichas de Horário), coloque os suspeitos em ordem de saída da sala de jantar, do primeiro ao último. Qual foi o SEGUNDO a sair? (nome completo)',
-            answers: ['marcus vell', 'marcus'],
-            hint: 'Os relógios nas fichas mostram horários diferentes. Compare com o depoimento de cada um.',
-            successMsg: 'Correto! Marcus Vell foi o segundo a deixar a sala — apenas 4 minutos após a vítima.'
-          }
+            question: 'Usando as fichas de horário do material impresso (Envelope 2) e os depoimentos, determine a ordem de saída dos suspeitos. Quem foi o SEGUNDO a sair da sala de jantar?',
+            answers: ['theo gardes', 'theo', 'chef theo'],
+            hint: 'Compare os horários registrados com os depoimentos de cada um.',
+            successMsg: 'Correto! Theo Gardes foi o segundo a deixar a sala — saiu imediatamente após Eduardo.',
+            qrPiece: true
+          },
+          collected: false
         }
       ]
     },
@@ -99,23 +112,27 @@ const casoBlackwood = {
           id: 'frasco_ervas',
           icon: '🧪',
           name: 'Frasco de ervas com rótulo removido',
-          desc: 'Um pequeno frasco de vidro escuro. O rótulo foi raspado, mas há resíduos de cola em forma oval. O conteúdo é um pó cinza-esverdeado.',
+          desc: 'Um pequeno frasco de vidro escuro. O rótulo foi raspado.',
           tag: '→ Frasco compatível com o odor encontrado no escritório',
-          puzzle: null
+          puzzle: null,
+          collected: false
         },
         {
           id: 'livro_receitas',
           icon: '📗',
           name: 'Livro de receitas marcado',
-          desc: 'A página marcada tem uma receita de "Caldo de Ervas Curativas" — mas alguém circulou a palavra "digitalis" à mão, com uma flecha apontando para as quantidades.',
-          tag: '→ Digitalis em altas doses é letal',
+          desc: 'A página marcada tem uma receita de "Caldo de Ervas Curativas" — mas alguém circulou uma palavra à mão.',
+          tag: '→ A planta mencionada é perigosa em altas doses',
           puzzle: {
+            id: 'puzzle_3',
             label: 'PUZZLE — CÓDIGO DO LIVRO',
-            question: 'Na margem do livro há um código escrito a lápis: 3-15-2-18-5. No material impresso (Envelope C — Cifra de Substituição), use a tabela para decodificar a palavra. Qual é ela?',
+            question: 'Na margem do livro há um código: 3-15-2-18-5. Use a tabela A=1, B=2... no material impresso (Envelope 3) para decodificar. Qual é a palavra?',
             answers: ['cobre'],
-            hint: 'Cada número corresponde a uma posição no alfabeto (A=1, B=2...).',
-            successMsg: 'Correto! A palavra é COBRE — o nome de um conta bancária offshore rastreada pela perícia financeira.'
-          }
+            hint: 'Cada número corresponde a uma posição no alfabeto.',
+            successMsg: 'Correto! A palavra é COBRE — uma conta bancária offshore mencionada no recibo do cofre.',
+            qrPiece: true
+          },
+          collected: false
         }
       ]
     },
@@ -130,23 +147,27 @@ const casoBlackwood = {
           id: 'passagem_secreta',
           icon: '🚪',
           name: 'Painel de madeira levemente deslocado',
-          desc: 'Atrás do guarda-roupa, um painel revela uma passagem estreita que, ao ser explorada, conecta-se ao corredor próximo ao escritório. Há marcas recentes de sapato no chão empoeirado.',
+          desc: 'Atrás do guarda-roupa, um painel revela uma passagem estreita que conecta-se ao corredor próximo ao escritório.',
           tag: '→ Helena poderia ter chegado ao escritório sem ser vista',
-          puzzle: null
+          puzzle: null,
+          collected: false
         },
         {
           id: 'agenda_helena',
           icon: '📓',
           name: 'Agenda pessoal de Helena',
-          desc: 'Na última entrada, escrita com pressa: "E. assinou a mudança do testamento. Tudo para Diana. Preciso agir antes do cartório abrir na 6ª feira."',
+          desc: 'Na última entrada, escrita com pressa: "E. assinou a mudança do testamento. Tudo para Diana."',
           tag: '→ Helena perderia a herança se não agisse',
           puzzle: {
+            id: 'puzzle_4',
             label: 'PUZZLE — MAPA DA PASSAGEM',
-            question: 'No material impresso (Envelope D — Planta da Mansão), use o mapa para responder: quantos metros separam a suíte de Helena do escritório pela passagem secreta? (número aproximado em metros)',
+            question: 'No material impresso (Envelope 4), use o mapa para medir a passagem secreta. A escala é 1cm = 2 metros. Quantos metros separam a suíte de Helena do escritório pela passagem?',
             answers: ['14', 'quatorze'],
-            hint: 'Use a escala indicada no mapa: 1 cm = 2 metros.',
-            successMsg: 'Correto! Apenas 14 metros pela passagem — menos de 20 segundos a pé.'
-          }
+            hint: 'Use a escala indicada no mapa.',
+            successMsg: 'Correto! Apenas 14 metros pela passagem — menos de 20 segundos a pé.',
+            qrPiece: true
+          },
+          collected: false
         }
       ]
     },
@@ -161,23 +182,27 @@ const casoBlackwood = {
           id: 'pegadas',
           icon: '👣',
           name: 'Pegadas no canteiro de rosas',
-          desc: 'Tamanho 41, solado de couro liso. O modelo é compatível com os sapatos sociais de Marcus Vell, confiscados pela perícia.',
-          tag: '→ Marcus estava no jardim naquela noite — contradizendo seu alibi',
-          puzzle: null
+          desc: 'Tamanho 41, solado de couro liso. Compatíveis com os sapatos sociais de Marcus Vell.',
+          tag: '→ Marcus estava no jardim após a chuva — contradizendo seu alibi',
+          puzzle: null,
+          collected: false
         },
         {
           id: 'bolsa_joias',
           icon: '💍',
-          name: 'Bolsa de veludo no porta-luvas do carro de Marcus',
-          desc: 'Vazia, mas com o monograma "B" bordado — o mesmo das bolsas usadas por Eduardo Blackwood para guardar as joias do cofre.',
+          name: 'Bolsa de veludo no porta-luvas',
+          desc: 'Vazia, mas com o monograma "B" bordado — o mesmo das bolsas de Eduardo.',
           tag: '→ Marcus tinha acesso às joias e tentou removê-las',
           puzzle: {
-            label: 'PUZZLE FINAL — A CHAVE DO COFRE',
-            question: 'Combinando TODAS as pistas coletadas: a chave do cofre foi encontrada escondida. Usando o Envelope E (Fragmentos do Enigma Final), monte o enigma e responda: onde estava escondida a segunda chave do cofre?',
+            id: 'puzzle_final',
+            label: 'ENIGMA FINAL — A CHAVE DO COFRE',
+            question: 'O QR Code revelou o método de César! Use a cifra de César (deslocamento de 3 letras) para decodificar: "A VHKH VHREGR VHFXOWD QD R OLKUR GH UHFLWDV". Qual é a localização da segunda chave?',
             answers: ['livro de receitas', 'receitas', 'dentro do livro', 'no livro'],
-            hint: 'Cada pista coletada revela um fragmento da localização. Releiam as tags de cada evidência.',
-            successMsg: '🎯 ENIGMA FINAL RESOLVIDO! A segunda chave estava escondida dentro do livro de receitas — provando a cumplicidade entre dois suspeitos.'
-          }
+            hint: 'Aplica a cifra de César (A→D, B→E, etc.) ou o inverso para decodificar.',
+            successMsg: '🎯 ENIGMA FINAL RESOLVIDO! A segunda chave estava escondida dentro do livro de receitas — provando que Helena e Theo eram cúmplices.',
+            requiresQR: true
+          },
+          collected: false
         }
       ]
     }
@@ -189,10 +214,8 @@ const casoBlackwood = {
       name: 'Diana Rios',
       role: 'Secretária particular (12 anos)',
       avatar: '👩‍💼',
-      desc: 'Diana tem acesso a todos os documentos de Eduardo. Discreta e leal — ou ao menos era o que todos pensavam. Recentemente foi vista em choro após uma reunião a portas fechadas com Eduardo.',
+      desc: 'Diana tem acesso a todos os documentos de Eduardo. Discreta e leal.',
       alibi: '"Estava no quarto de hóspedes lendo. Fui para a cama às 22h30."',
-      motive: 'Beneficiária do novo testamento — herdaria 60% dos bens',
-      contradiction: 'Câmera da garagem a flagrou saindo às 23h15 e retornando às 23h52.',
       keywords: ['diana', 'rios', 'secretaria', 'secretária']
     },
     {
@@ -200,10 +223,8 @@ const casoBlackwood = {
       name: 'Marcus Vell',
       role: 'Sócio comercial (5 anos)',
       avatar: '👨‍💼',
-      desc: 'Homem de negócios ambicioso. Estava à beira da falência por causa de um acordo mal-sucedido com Eduardo. Tem temperamento explosivo — os garçons notaram uma discussão tensa durante o jantar.',
-      alibi: '"Fui ao quarto às 23h e dormi imediatamente. Juro que não ouvi nada."',
-      motive: 'Eduardo descobriu que Marcus desviou fundos da empresa',
-      contradiction: 'Suas pegadas tamanho 41 foram encontradas no jardim molhado, após a chuva das 23h.',
+      desc: 'Homem de negócios ambicioso. Estava à beira da falência.',
+      alibi: '"Fui ao quarto às 23h e dormi imediatamente."',
       keywords: ['marcus', 'vell', 'socio', 'sócio', 'negócios', 'negocios']
     },
     {
@@ -211,10 +232,8 @@ const casoBlackwood = {
       name: 'Helena Blackwood',
       role: 'Esposa (18 anos de casamento)',
       avatar: '👩‍🦳',
-      desc: 'Esposa elegante e fria. Casada com Eduardo há 18 anos, mas o casamento estava deteriorando. Descobriu recentemente que Eduardo havia mudado o testamento — e ela ficaria com quase nada.',
-      alibi: '"Estava na suíte. Tomei meu remédio para dormir e não ouvi nada até a manhã."',
-      motive: 'Perda iminente de toda a herança',
-      contradiction: 'A passagem secreta do seu quarto leva direto ao corredor do escritório.',
+      desc: 'Esposa elegante e fria. Casada com Eduardo há 18 anos, mas o casamento estava deteriorando.',
+      alibi: '"Estava na suíte. Tomei meu remédio para dormir."',
       keywords: ['helena', 'blackwood', 'esposa', 'mulher']
     },
     {
@@ -222,10 +241,8 @@ const casoBlackwood = {
       name: 'Theo Gardes',
       role: 'Chef particular (8 anos)',
       avatar: '👨‍🍳',
-      desc: 'Chef talentoso e discreto. Conhecia todos os segredos da casa. Há rumores de que Eduardo ameaçava demiti-lo por suspeitar que Theo vasculhava documentos confidenciais durante as refeições.',
-      alibi: '"Terminei de limpar a cozinha às 23h20 e fui para meu apartamento no annexo."',
-      motive: 'Temia ser demitido e deportado (está com visto irregular)',
-      contradiction: 'Frasco de digitalis encontrado na cozinha. Saída brusca registrada na sala de jantar.',
+      desc: 'Chef talentoso e discreto. Conhecia todos os segredos da casa.',
+      alibi: '"Terminei de limpar a cozinha às 23h20 e fui para meu apartamento."',
       keywords: ['theo', 'gardes', 'chef', 'cozinheiro', 'cozinheiro particular']
     }
   ],
@@ -233,17 +250,24 @@ const casoBlackwood = {
   solutions: {
     accusable: 'helena',
     motive: 'heranca',
+    motiveCategory: 'Dinheiro',
     method: 'veneno',
     accomplice: 'marcus'
   },
 
+  motives: [
+    { id: 'heranca', label: 'Herança', keywords: ['herança', 'heranca', 'testamento', 'dinheiro', 'bens'] },
+    { id: 'vinganca', label: 'Vingança', keywords: ['vingança', 'vinganca', 'desprezo', 'odio'] },
+    { id: 'segredo', label: 'Segredo', keywords: ['segredo', 'chantagem', 'expor'] },
+    { id: 'desvio', label: 'Desvio de fundos', keywords: ['desvio', 'dinheiro', 'roubo', 'fraude'] }
+  ],
+
   hints: [
-    { id: 1, title: 'Dica 1 — O veneno', text: 'A digitalis (foxglove) é uma planta cujos extratos são usados em doses medicinais para o coração. Em doses altas, provoca parada cardíaca. Ela pode ser dissolvida em líquidos quentes ou frios.' },
-    { id: 2, title: 'Dica 2 — A inicial "M"', text: 'A nota no guardanapo foi assinada com "M". Entre os suspeitos, quem tem nome começando em M? Agora pense: quem teria acesso ao guardanapo de Helena antes do jantar?' },
-    { id: 3, title: 'Dica 3 — O testamento', text: 'Eduardo mudou o testamento três semanas antes de morrer. Diana é a nova beneficiária. Mas Diana estava saindo da mansão às 23h15 — antes do momento estimado da morte (23h30-23h50). Isso a absolve ou a implica?' },
-    { id: 4, title: 'Dica 4 — As pegadas', text: 'Marcus disse que dormiu às 23h. Mas a chuva começou às 23h05. As pegadas são recentes e estão no canteiro que fica molhado apenas durante a chuva. Conclusão: ele estava no jardim depois das 23h05.' },
-    { id: 5, title: 'Dica 5 — A cumplicidade', text: 'Este crime não foi cometido por uma pessoa sozinha. Releiam todas as pistas e procurem conexões entre dois suspeitos. A bolsa de joias no carro de Marcus e a passagem secreta de Helena são as chaves.' },
-    { id: 6, title: 'Dica 6 — O culpado', text: '🔴 SPOILER: O crime foi planejado por Helena (veneno na bebida via passagem secreta) com cumplicidade de Marcus (removeu as joias para simular um roubo). O motivo real de Helena era o testamento. O de Marcus, encobrir o desvio de fundos.' }
+    { id: 1, title: 'Dica 1 — O Veneno', text: 'A digitalis (dedaleira) é uma planta cuyos extratos são usados em doses medicinais para o coração. Em doses altas, provoca parada cardíaca.', cost: 0 },
+    { id: 2, title: 'Dica 2 — A Passagem', text: 'A passagem secreta no quarto de Helena leva direto ao escritório. Quantos metros pela passagem?', cost: 1 },
+    { id: 3, title: 'Dica 3 — O Testamen to', text: 'Eduardo mudou o testamento três semanas antes de morrer. Helena perderia quase tudo.', cost: 1 },
+    { id: 4, title: 'Dica 4 — As Pegadas', text: 'Marcus disse que dormiu às 23h. Mas a chuva começou às 23h05. As pegadas são recentes.', cost: 1 },
+    { id: 5, title: 'Dica 5 — A Cumplicidade', text: 'Este crime não foi cometido por uma pessoa sozinha. Relejam todas as pistas e procurem conexões.', cost: 2 }
   ],
 
   revelacao: {
@@ -252,10 +276,10 @@ const casoBlackwood = {
       result: 'Vocês acertaram! Helena Blackwood e Marcus Vell são os culpados.',
       story: `
         <h3>A Verdade Sobre o Caso Blackwood</h3>
-        <p><strong style="color:var(--gold2)">O Plano:</strong> Helena Blackwood descobriu que Eduardo havia mudado o testamento três semanas antes — ela ficaria com apenas 5% dos bens. Desesperada, entrou em contato com Marcus Vell, que também tinha um segredo: havia desviado R$480.000 da empresa.</p>
-        <p><strong style="color:var(--gold2)">O Crime:</strong> Durante o jantar, Theo (sem saber) preparou o vinho com ervas. Mas foi Helena quem, pela passagem secreta, adicionou o extrato de digitalis no copo de Eduardo enquanto ele estava no escritório — enquanto todos julgavam ela dormindo.</p>
-        <p><strong style="color:var(--gold2)">A Cumplicidade:</strong> Marcus usou a confusão para roubar as joias do cofre (ele tinha uma cópia da chave escondida no livro de receitas de Theo, sem o chef saber). A bolsa de veludo no porta-luvas o entregou.</p>
-        <p><strong style="color:var(--gold2)">Os inocentes:</strong> Diana Rios saiu da mansão às 23h15 para encontrar seu namorado — um alibi verificado. Theo Gardes deixou abruptamente a mesa por receber uma ligação urgente de seu país natal.</p>
+        <p><strong>O Plano:</strong> Helena Blackwood descobriu que Eduardo havia mudado o testamento — ela ficaria com apenas 5% dos bens. Desesperada, entrou em contato com Marcus Vell, que também tinha um segredo: havia desviado R$480.000 da empresa.</p>
+        <p><strong>O Crime:</strong> Durante o jantar, Helena adicionou extrato de digitalis no copo de Eduardo enquanto ele estava no escritório — usando a passagem secreta do seu quarto.</p>
+        <p><strong>A Cumplicidade:</strong> Marcus usou uma cópia da chave escondida no livro de receitas de Theo para roubar as joias do cofre e simular um roubo.</p>
+        <p><strong>Os Inocentes:</strong> Diana Rios saiu da mansão às 23h15 para encontrar seu namorado. Theo Gardes deixou abruptamente a mesa por receber uma ligação urgente de seu país natal.</p>
         <p style="color: var(--gold); font-style: italic;">"O crime perfeito raramente existe. Sempre sobra uma pegada no jardim molhado."</p>
       `
     },
@@ -265,7 +289,7 @@ const casoBlackwood = {
       story: `
         <h3>O Que Vocês Perderam</h3>
         <p>Vocês não identificaram os verdadeiros culpados. Helena Blackwood e Marcus Vell planejaram o crime juntos, mas a investigação incompleta permitiu que a verdade permanecesse oculta.</p>
-        <p><strong style="color:var(--gold2)">O que vocês deveriam ter percebido:</strong></p>
+        <p><strong>O que vocês deveriam ter percebido:</strong></p>
         <p>• A passagem secreta no quarto de Helena</p>
         <p>• O frasco de digitalis na cozinha</p>
         <p>• As pegadas no jardim molhado</p>

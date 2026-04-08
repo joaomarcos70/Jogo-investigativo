@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materiais Impressos - Jogo de Mistério</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #0d0d0d;
+      color: #e8e0d0;
+    }
+    h1 {
+      font-family: 'Georgia', serif;
+      color: #c9a84c;
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #a09880;
+      margin-bottom: 40px;
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .case-card {
+      background: #1e1c1a;
+      border: 1px solid #333028;
+      border-radius: 8px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .case-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .case-card .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    .case-card h2 {
+      color: #c9a84c;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .case-card p {
+      color: #a09880;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    .case-card a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #c9a84c;
+      color: #0d0d0d;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .case-card a:hover {
+      background: #e8c96e;
+    }
+    .case-card.blackwood {
+      border-top: 3px solid #c9a84c;
+    }
+    .case-card.hotel {
+      border-top: 3px solid #3949ab;
+    }
+    .case-card.hospital {
+      border-top: 3px solid #c62828;
+    }
+    .case-card.hotel h2 {
+      color: #3949ab;
+    }
+    .case-card.hospital h2 {
+      color: #c62828;
+    }
+    .instructions {
+      background: #1e1c1a;
+      border: 1px solid #333028;
+      border-radius: 8px;
+      padding: 25px;
+      margin-top: 40px;
+    }
+    .instructions h2 {
+      color: #c9a84c;
+      margin-bottom: 15px;
+    }
+    .instructions ol {
+      color: #a09880;
+      line-height: 2;
+    }
+    .instructions li strong {
+      color: #e8e0d0;
+    }
+    .back-link {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .back-link a {
+      color: #c9a84c;
+      text-decoration: none;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 JOGO DE MISTÉRIO INVESTIGATIVO</h1>
+  <p class="subtitle">Materiais Impressos para os 3 Casos</p>
+
+  <div class="cases-grid">
+    <div class="case-card blackwood">
+      <div class="icon">🏛️</div>
+      <h2>A Última Noite na<br>Mansão Blackwood</h2>
+      <p>Mansão do joalheiro<br>4 suspeitos | 5 envelopes</p>
+      <a href="BLACKWOOD/">Abrir materiais →</a>
+    </div>
+
+    <div class="case-card hotel">
+      <div class="icon">🏨</div>
+      <h2>O Assassinato no<br>Grand Hotel</h2>
+      <p>Hotel cinco estrelas<br>5 suspeitos | 5 envelopes</p>
+      <a href="HOTEL/">Abrir materiais →</a>
+    </div>
+
+    <div class="case-card hospital">
+      <div class="icon">🏥</div>
+      <h2>O Assassinato no<br>Hospital Santa Luzia</h2>
+      <p>Hospital particular<br>6 suspeitos | 5 envelopes</p>
+      <a href="HOSPITAL/">Abrir materiais →</a>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h2>📋 Como Usar os Materiais</h2>
+    <ol>
+      <li><strong>Escolha o caso</strong> que você vai jogar</li>
+      <li><strong>Abra a pasta</strong> correspondente ao caso</li>
+      <li><strong>Abra o arquivo</strong> "envelopes.html" no navegador</li>
+      <li><strong>Imprima</strong> usando Ctrl+P (ou Salvar como PDF)</li>
+      <li><strong>Corte</strong> os fragmentos ao longo das linhas pontilhadas</li>
+      <li><strong>Embaralhe</strong> e distribua aos jogadores</li>
+    </ol>
+  </div>
+
+  <div class="back-link">
+    <a href="../">← Voltar para a pasta do jogo</a>
+  </div>
+</body>
+</html>

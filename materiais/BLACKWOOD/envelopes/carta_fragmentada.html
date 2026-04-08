@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackwood - Envelope 1: A Carta Fragmentada</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #333; padding: 1.5rem; margin-bottom: 1.5rem; background: #f5f5f5; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #666; }
+    .instructions { background: #fffde7; border: 2px solid #d4a857; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #c9a227; }
+    .fragments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .fragment { border: 2px solid #333; padding: 1.5rem; background: white; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .fragment:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .fragment-number { font-size: 2.5rem; font-weight: bold; color: #333; margin-bottom: 0.5rem; }
+    .fragment-text { font-size: 1rem; font-style: italic; }
+    .fragment-back { background: #f9f9f9; }
+    .fragment-back-number { font-size: 0.7rem; color: #999; margin-top: 0.5rem; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .fragment { page-break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 1</h1>
+      <div class="subtitle">Caso Blackwood — A Carta Fragmentada</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> Recorte os fragmentos abaixo. 
+      No verso de cada fragmento há um número — esse número indica a ordem correta.
+      Monte os fragmentos para revelar a mensagem completa.
+    </div>
+
+    <div class="fragments">
+      <div class="fragment">
+        <div class="fragment-number">1</div>
+        <div class="fragment-text">"...Eduardo guardava um..."</div>
+        <div class="fragment-back-number">(verso: 4)</div>
+      </div>
+      <div class="fragment fragment-back">
+        <div class="fragment-number">2</div>
+        <div class="fragment-text">"...livro sobre PLAN..."</div>
+        <div class="fragment-back-number">(verso: 2)</div>
+      </div>
+      <div class="fragment">
+        <div class="fragment-number">3</div>
+        <div class="fragment-text">"...TAS VENENOSAS da..."</div>
+        <div class="fragment-back-number">(verso: 3)</div>
+      </div>
+      <div class="fragment fragment-back">
+        <div class="fragment-number">4</div>
+        <div class="fragment-text">"... Roma antiga. Sua..."</div>
+        <div class="fragment-back-number">(verso: 1)</div>
+      </div>
+      <div class="fragment">
+        <div class="fragment-number">5</div>
+        <div class="fragment-text">"...biblioteca tinha um..."</div>
+        <div class="fragment-back-number">(verso: 5)</div>
+      </div>
+      <div class="fragment fragment-back">
+        <div class="fragment-number">6</div>
+        <div class="fragment-text">"...tratado sobre plantas..."</div>
+        <div class="fragment-back-number">(verso: 6)</div>
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Monte os fragmentos na ordem correta usando os números do verso.</strong><br><br>
+        Qual é a palavra-chave que aparece quando os fragmentos são organizados?<br>
+        <em>(Dica: Procure uma palavra relacionada a plantas、历史 ou veneno)</em><br><br>
+        <strong>Resposta: ________________________</strong>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "Eduardo era conhecido por sua coleção de livros raros sobre botânica e história antiga."
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 1 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

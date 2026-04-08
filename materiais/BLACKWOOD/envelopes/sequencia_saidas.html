@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackwood - Envelope 2: Sequência de Saídas</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #333; padding: 1.5rem; margin-bottom: 1.5rem; background: #f5f5f5; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #666; }
+    .instructions { background: #fffde7; border: 2px solid #d4a857; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #c9a227; }
+    .table-puzzle { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .table-puzzle th, .table-puzzle td { border: 2px solid #333; padding: 1rem; text-align: center; }
+    .table-puzzle th { background: #333; color: white; }
+    .table-puzzle td { background: white; }
+    .clock-card { border: 2px solid #333; padding: 1rem; text-align: center; background: white; margin: 0.5rem; }
+    .clock-time { font-size: 1.5rem; font-weight: bold; }
+    .clock-name { margin-top: 0.5rem; font-size: 0.9rem; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .depositions { background: #f5f5f5; border: 1px solid #ccc; padding: 1rem; margin: 1rem 0; }
+    .deposition { margin-bottom: 0.5rem; padding-left: 1rem; border-left: 3px solid #333; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 2</h1>
+      <div class="subtitle">Caso Blackwood — Sequência de Saídas</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> O sistema de segurança registrou os horários de saída da sala de jantar,
+      mas alguns dígitos foram corrompidos pela chuva. Use os depoimentos para deduzir a ordem correta.
+    </div>
+
+    <table class="table-puzzle">
+      <tr>
+        <th>Horário Registro</th>
+        <th>Suspeito</th>
+        <th>Depoimento</th>
+      </tr>
+      <tr>
+        <td>22:47</td>
+        <td>Eduardo (vítima)</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>22:5_</td>
+        <td>Diana</td>
+        <td>"Saí logo depois do Eduardo"</td>
+      </tr>
+      <tr>
+        <td>22:4_</td>
+        <td>Theo</td>
+        <td>"Saí imediatamente após a vítima"</td>
+      </tr>
+      <tr>
+        <td>_2:5_</td>
+        <td>Helena</td>
+        <td>"Saí entre Theo e Marcus"</td>
+      </tr>
+      <tr>
+        <td>_2:55</td>
+        <td>Marcus</td>
+        <td>"Saí pouco depois de Diana"</td>
+      </tr>
+    </table>
+
+    <div class="depositions">
+      <strong>📋 Análise dos depoimentos:</strong>
+      <div class="deposition"><strong>Diana:</strong> "Saí logo depois do Eduardo" → deve ter saído perto de Eduardo</div>
+      <div class="deposition"><strong>Theo:</strong> "Saí imediatamente após a vítima" → o segundo a sair</div>
+      <div class="deposition"><strong>Helena:</strong> "Saí entre Theo e Marcus" → não foi a segunda nem a última</div>
+      <div class="deposition"><strong>Marcus:</strong> "Saí pouco depois de Diana" → depois de Diana</div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Usando os horários e depoimentos, determine a ordem de saída:</strong><br><br>
+        1º: Eduardo &nbsp;&nbsp; 2º: _______ &nbsp;&nbsp; 3º: _______ &nbsp;&nbsp; 4º: _______ &nbsp;&nbsp; 5º: _______<br><br>
+        <strong>Quem foi o SEGUNDO a sair da sala de jantar?</strong><br><br>
+        <strong>Resposta: ________________________</strong>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "Theo saiu imediatamente após Eduardo. Se Eduardo saiu às 22:47, e o registro mostra 22:4_, então Theo deve ter saído às 22:49."
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 2 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

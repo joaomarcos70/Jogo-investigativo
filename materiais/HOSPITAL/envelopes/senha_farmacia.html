@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital - Envelope 3: Senha da Farmácia</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #b71c1c; padding: 1.5rem; margin-bottom: 1.5rem; background: #ffebee; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #c62828; }
+    .instructions { background: #fffde7; border: 2px solid #fbc02d; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #f57f17; }
+    .formula-box { border: 2px solid #333; padding: 2rem; margin: 1.5rem 0; text-align: center; background: #fafafa; }
+    .formula { font-size: 1.8rem; font-weight: bold; font-family: Georgia, serif; }
+    .formula-label { font-size: 0.9rem; color: #666; margin-top: 0.5rem; }
+    .words-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .word-box { border: 2px solid #333; padding: 1rem; text-align: center; background: white; }
+    .word-box .word { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem; }
+    .word-box .count { font-size: 2rem; color: #c62828; }
+    .word-box .label { font-size: 0.85rem; color: #666; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 3</h1>
+      <div class="subtitle">Caso Hospital — Senha da Farmácia</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> Marina deixou uma nota sobre a senha da farmácia.
+      A nota contém uma fórmula matemática baseada no número de letras de cada palavra.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula">REMÉDIO + FLOR = VIDA</div>
+      <div class="formula-label">"A senha é a cura: use o número de letras"</div>
+    </div>
+
+    <div class="words-grid">
+      <div class="word-box">
+        <div class="word">REMÉDIO</div>
+        <div class="count">7</div>
+        <div class="label">letras</div>
+      </div>
+      <div class="word-box">
+        <div class="word">FLOR</div>
+        <div class="count">4</div>
+        <div class="label">letras</div>
+      </div>
+      <div class="word-box">
+        <div class="word">VIDA</div>
+        <div class="count">4</div>
+        <div class="label">letras</div>
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Análise da fórmula:</strong><br><br>
+        REMÉDIO + FLOR = VIDA<br>
+        7 + 4 = 4... ❌ Não fecha!<br><br>
+        <strong>A密码 é baseada na DIFERENÇA entre as palavras:</strong><br><br>
+        REMÉDIO tem 7 letras<br>
+        Mas se tirarmos a última: REMÉDI = <strong>6</strong><br><br>
+        FLOR tem 4 letras<br>
+        Se usarmos apenas 2: FL = <strong>2</strong><br><br>
+        6 + 2 = <strong>8</strong>... ainda não fecha.<br><br>
+        <strong>Tente另一种 forma:</strong><br>
+        A senha TEM <strong>6 caracteres</strong><br>
+        (baseado na fórmula: REMÉDIO - 1 = 6)<br><br>
+        <strong>Quantos caracteres tem a senha?</strong><br><br>
+        <strong>Resposta: _______ caracteres</strong>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "A senha foi alterada por Marina às 22h30. Ela sabe que 'REMÉDIO' = 7 letras, 
+      mas usa uma operação especial para chegar ao número correto."
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 3 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

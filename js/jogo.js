@@ -1,386 +1,490 @@
-const CASES = {
+const gameState = {
+  currentCase: null,
+  currentLocale: null,
+  currentEvidence: null,
+  timerInterval: null,
+  timeRemaining: 90 * 60,
+  solvedPuzzles: [],
+  collectedEvidences: [],
+  qrPieces: [false, false, false, false],
+  hintsUsed: 0,
+  log: [],
+  gameStarted: false,
+  selectedSuspect: null,
+  selectedMotive: null
+};
+
+const cases = {
   blackwood: casoBlackwood,
   hotel: casoHotel,
   hospital: casoHospital
 };
 
-let gameState = {
-  currentCase: null,
-  clues: [],
-  visitedScenes: new Set(),
-  timerInterval: null,
-  secondsLeft: 90 * 60,
-  hintsRevealed: 0,
-  phase: 1,
-  currentScene: null
-};
-
-function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
+function initGame() {
+  setupEventListeners();
+  showScreen('intro-screen');
+  addLog('Sistema inicializado.');
 }
 
-function selectCase(caseId) {
-  if (caseId === 'random') {
-    const caseIds = Object.keys(CASES);
-    const randomIndex = Math.floor(Math.random() * caseIds.length);
-    caseId = caseIds[randomIndex];
-  }
-  
-  gameState.currentCase = CASES[caseId];
-  gameState.clues = [];
-  gameState.visitedScenes = new Set();
-  gameState.hintsRevealed = 0;
-  gameState.secondsLeft = 90 * 60;
-  
-  if (gameState.timerInterval) {
-    clearInterval(gameState.timerInterval);
-  }
-  
-  showIntroScreen();
+function setupEventListeners() {
+  document.querySelectorAll('.case-btn').forEach(btn => {
+    btn.addEventListener('click', () => startCase(btn.dataset.case));
+  });
+
+  document.getElementById('btn-menu').addEventListener('click', () => showScreen('intro-screen'));
+  document.getElementById('btn-hints').addEventListener('click', showHints);
+  document.getElementById('btn-log').addEventListener('click', showLog);
+  document.getElementById('btn-accuse').addEventListener('click', showAccusation);
+  document.getElementById('btn-restart').addEventListener('click', restartGame);
+
+  document.getElementById('btn-back-locale').addEventListener('click', () => showScreen('case-screen'));
+  document.getElementById('btn-back-evidence').addEventListener('click', () => showScreen('locale-screen'));
+  document.getElementById('btn-back-hint').addEventListener('click', () => showScreen('locale-screen'));
+  document.getElementById('btn-back-log').addEventListener('click', () => showScreen('case-screen'));
+  document.getElementById('btn-back-accusation').addEventListener('click', () => showScreen('case-screen'));
+  document.getElementById('btn-back-qr').addEventListener('click', () => showScreen('case-screen'));
+
+  document.getElementById('btn-submit-answer').addEventListener('click', submitAnswer);
+  document.getElementById('puzzle-answer').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') submitAnswer();
+  });
+
+  document.getElementById('btn-scan-qr').addEventListener('click', scanQR);
+  document.getElementById('btn-qr-understood').addEventListener('click', closeQRModal);
+
+  document.getElementById('btn-confirm-accusation').addEventListener('click', confirmAccusation);
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
 }
 
-function showIntroScreen() {
-  document.getElementById('screen-case-select').style.display = 'none';
-  document.getElementById('screen-intro').style.display = 'flex';
-  document.getElementById('screen-game').style.display = 'none';
-  document.getElementById('screen-reveal').style.display = 'none';
-  
-  const caso = gameState.currentCase;
-  
-  document.querySelector('.title-deco').textContent = `✦ CASO ${caso.id.toUpperCase()} ✦`;
-  document.querySelector('.main-title').innerHTML = caso.titulo.replace('A Última Noite', '').replace('O Assassinato', '');
-  document.querySelector('.subtitle').textContent = caso.subtitulo;
-  
-  const introCard = document.querySelector('.intro-card');
-  introCard.innerHTML = caso.intro;
-  
-  const badgeRow = document.querySelector('.badge-row');
-  badgeRow.innerHTML = `
-    <div class="badge"><span>👥</span> ${caso.meta.jogadores}</div>
-    <div class="badge"><span>⏱</span> ${caso.meta.duracao}</div>
-    <div class="badge"><span>🧩</span> ${caso.meta.dificuldade}</div>
-    <div class="badge"><span>🤝</span> Cooperativo</div>
-  `;
-}
+function startCase(caseId) {
+  const caseData = cases[caseId];
+  if (!caseData) return;
 
-function startGame() {
-  document.getElementById('screen-intro').style.display = 'none';
-  document.getElementById('screen-game').style.display = 'flex';
-  
-  document.querySelector('.logo').textContent = `🔍 ${gameState.currentCase.id.toUpperCase()}`;
-  
-  renderScenes();
-  renderSuspects();
-  renderHints();
-  
-  updateClueCount();
-  updateProgress();
-  
+  gameState.currentCase = caseData;
+  gameState.solvedPuzzles = [];
+  gameState.collectedEvidences = [];
+  gameState.qrPieces = [false, false, false, false];
+  gameState.hintsUsed = 0;
+  gameState.log = [];
+  gameState.gameStarted = true;
+  gameState.timeRemaining = 90 * 60;
+  gameState.selectedSuspect = null;
+  gameState.selectedMotive = null;
+
+  resetEvidenceCollection();
+
+  document.getElementById('case-title').textContent = caseData.titulo;
+  document.getElementById('case-intro').innerHTML = caseData.intro;
+
+  renderLocales(caseData.locales);
+
   startTimer();
-  
-  switchTab('cenas');
+  showScreen('case-screen');
+  addLog(`Caso iniciado: ${caseData.titulo}`);
+}
+
+function resetEvidenceCollection() {
+  if (gameState.currentCase) {
+    gameState.currentCase.locales.forEach(locale => {
+      locale.evidences.forEach(ev => {
+        ev.collected = false;
+      });
+    });
+  }
 }
 
 function startTimer() {
+  if (gameState.timerInterval) {
+    clearInterval(gameState.timerInterval);
+  }
+
   gameState.timerInterval = setInterval(() => {
-    gameState.secondsLeft--;
-    const m = Math.floor(gameState.secondsLeft / 60);
-    const s = gameState.secondsLeft % 60;
-    const display = document.getElementById('timer-display');
-    display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    
-    if (gameState.secondsLeft <= 300) display.classList.add('urgent');
-    if (gameState.secondsLeft <= 0) {
+    gameState.timeRemaining--;
+
+    const minutes = Math.floor(gameState.timeRemaining / 60);
+    const seconds = gameState.timeRemaining % 60;
+    const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+    const timerEl = document.getElementById('timer-display');
+    timerEl.textContent = display;
+
+    const timerContainer = document.getElementById('game-timer');
+    timerContainer.classList.remove('warning', 'danger');
+
+    if (gameState.timeRemaining <= 60) {
+      timerContainer.classList.add('danger');
+    } else if (gameState.timeRemaining <= 300) {
+      timerContainer.classList.add('warning');
+    }
+
+    if (gameState.timeRemaining <= 0) {
       clearInterval(gameState.timerInterval);
-      handleTimeout();
+      endGame(false);
     }
   }, 1000);
 }
 
-function handleTimeout() {
-  const revelacao = gameState.currentCase.revelacao.lose;
-  showRevealScreen(revelacao);
-}
-
-function markVisited(sceneId) {
-  gameState.visitedScenes.add(sceneId);
-  updateProgress();
-  renderScenes();
-  checkAccusationLock();
-}
-
-function updateProgress() {
-  const scenes = gameState.currentCase.locales;
-  const total = scenes.length;
-  const visited = gameState.visitedScenes.size;
-  const pct = Math.round((visited / total) * 100);
-  
-  document.getElementById('progress-bar').style.width = pct + '%';
-  document.getElementById('progress-label').textContent = `Investigação: ${visited} de ${total} locais visitados`;
-}
-
-function updateClueCount() {
-  document.getElementById('clue-count').textContent = gameState.clues.length;
-}
-
-function collectEvidence(ev, scene) {
-  if (!gameState.clues.some(c => c.id === ev.id)) {
-    gameState.clues.push({ ...ev, sceneId: scene.id, sceneName: scene.name });
-    updateClueCount();
-    renderClues();
-    addLog(`Evidência coletada: ${ev.name}`);
+function stopTimer() {
+  if (gameState.timerInterval) {
+    clearInterval(gameState.timerInterval);
+    gameState.timerInterval = null;
   }
 }
 
-function checkAccusationLock() {
-  const total = gameState.currentCase.locales.length;
-  const msg = document.getElementById('accusation-lock-msg');
-  if (msg) {
-    msg.style.display = gameState.visitedScenes.size < total ? 'block' : 'none';
-  }
+function renderLocales(locales) {
+  const container = document.getElementById('locales-container');
+  container.innerHTML = '';
+
+  locales.forEach(locale => {
+    const card = document.createElement('div');
+    card.className = 'locale-card';
+    card.innerHTML = `
+      <div class="locale-icon">${locale.icon}</div>
+      <div class="locale-name">${locale.name}</div>
+      <div class="locale-desc">${locale.desc}</div>
+    `;
+    card.addEventListener('click', () => openLocale(locale.id));
+    container.appendChild(card);
+  });
 }
 
-function addLog(msg) {
-  console.log(`[${new Date().toLocaleTimeString()}] ${msg}`);
-}
+function openLocale(localeId) {
+  const locale = gameState.currentCase.locales.find(l => l.id === localeId);
+  if (!locale) return;
 
-let toastTimeout;
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
-}
+  gameState.currentLocale = locale;
 
-function switchTab(name) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
-  document.getElementById('tab-' + name).classList.add('active');
-  if (name === 'acusacao') {
-    checkAccusationLock();
-    renderAccusationTab();
-  }
-}
+  document.getElementById('locale-title').textContent = locale.name;
+  document.getElementById('locale-narration').textContent = locale.narration;
 
-function openModal(id) {
-  document.getElementById(id).classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+  const container = document.getElementById('evidences-container');
+  container.innerHTML = '';
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-  document.body.style.overflow = '';
-  renderScenes();
-}
-
-function openHints() {
-  openModal('hints-modal');
-}
-
-function escStr(str) {
-  if (!str) return '';
-  return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
-}
-
-function openScene(sceneId) {
-  const scene = gameState.currentCase.locales.find(s => s.id === sceneId);
-  if (!scene) return;
-  
-  gameState.currentScene = scene;
-  
-  document.getElementById('scene-modal-title').textContent = `${scene.icon} ${scene.name}`;
-  document.getElementById('scene-modal-subtitle').textContent = scene.narration;
-  
-  const content = document.getElementById('scene-modal-content');
-  content.innerHTML = '<ul class="evidence-list" id="evidence-list-modal"></ul>';
-  
-  const ul = content.querySelector('#evidence-list-modal');
-  scene.evidences.forEach(ev => {
-    const collected = gameState.clues.some(c => c.id === ev.id);
-    const li = document.createElement('li');
-    li.className = `evidence-item${collected ? ' collected' : ''}`;
-    li.dataset.evid = ev.id;
-    li.innerHTML = `
-      <div class="ev-icon">${ev.icon}</div>
-      <div class="ev-body">
-        <div class="ev-name">${ev.name}</div>
-        <div class="ev-desc">${ev.desc}</div>
-        <div class="ev-tag">${ev.tag}</div>
-        ${collected ? '<div class="ev-collected-tag">✓ Evidência coletada</div>' : ''}
+  locale.evidences.forEach(ev => {
+    const card = document.createElement('div');
+    card.className = `evidence-card ${ev.collected ? 'collected' : ''} ${ev.puzzle ? 'has-puzzle' : ''}`;
+    card.innerHTML = `
+      <div class="evidence-icon">${ev.icon}</div>
+      <div class="evidence-info">
+        <div class="evidence-name">${ev.name}</div>
+        <div class="evidence-desc">${ev.desc}</div>
       </div>
     `;
-    if (!collected) {
-      li.onclick = () => examineEvidence(ev, scene, li);
-    }
-    ul.appendChild(li);
+    card.addEventListener('click', () => openEvidence(locale.id, ev.id));
+    container.appendChild(card);
   });
-  
-  openModal('scene-modal');
-  markVisited(sceneId);
+
+  showScreen('locale-screen');
 }
 
-function examineEvidence(ev, scene, li) {
-  if (ev.puzzle) {
-    showPuzzle(ev, scene, li);
-  } else {
-    collectEvidence(ev, scene);
-    li.classList.add('collected');
-    li.innerHTML += '<div class="ev-collected-tag">✓ Evidência coletada</div>';
-    li.style.cursor = 'default';
-    li.onclick = null;
-    showToast(`✓ Pista coletada: ${ev.name}`);
+function openEvidence(localeId, evidenceId) {
+  const locale = gameState.currentCase.locales.find(l => l.id === localeId);
+  const evidence = locale?.evidences.find(e => e.id === evidenceId);
+  if (!evidence) return;
+
+  gameState.currentEvidence = evidence;
+
+  if (!evidence.collected) {
+    evidence.collected = true;
+    gameState.collectedEvidences.push({
+      id: evidence.id,
+      name: evidence.name,
+      icon: evidence.icon
+    });
+    addLog(`Evidência coletada: ${evidence.name}`, 'evidence');
+    updateEvidenceList();
   }
-}
 
-function showPuzzle(ev, scene, li) {
-  const existingPuzzle = document.getElementById('puzzle-inline');
-  if (existingPuzzle) existingPuzzle.remove();
-  
-  const answersJson = JSON.stringify(ev.puzzle.answers.map(a => a.toLowerCase()));
-  
-  const box = document.createElement('div');
-  box.className = 'puzzle-box';
-  box.id = 'puzzle-inline';
-  box.innerHTML = `
-    <div class="puzzle-label">${ev.puzzle.label}</div>
-    <div class="puzzle-question">${ev.puzzle.question}</div>
-    <input class="puzzle-input" id="puzzle-input-field" placeholder="Sua resposta..." autocomplete="off" />
-    <div style="display:flex;gap:.75rem;align-items:center;">
-      <button class="btn btn-sm" onclick="checkPuzzleAnswer('${ev.id}')">Confirmar</button>
-      <button class="btn-outline btn-sm" onclick="showPuzzleHint('${escStr(ev.puzzle.hint)}')">Ver dica</button>
-    </div>
-    <div class="puzzle-feedback" id="puzzle-feedback"></div>
+  document.getElementById('evidence-title').textContent = evidence.name;
+
+  const content = document.getElementById('evidence-content');
+  content.innerHTML = `
+    <p class="evidence-full-desc">${evidence.desc}</p>
+    <span class="evidence-tag">${evidence.tag}</span>
   `;
-  
-  li.parentElement.insertBefore(box, li.nextSibling);
-  
-  box.querySelector('#puzzle-input-field').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') checkPuzzleAnswer(ev.id);
-  });
-  
-  box.querySelector('#puzzle-input-field').focus();
-}
 
-function checkPuzzleAnswer(evId) {
-  const scene = gameState.currentCase.locales.find(s => s.evidences.some(e => e.id === evId));
-  const ev = scene ? scene.evidences.find(e => e.id === evId) : null;
-  if (!ev) return;
-  
-  const input = document.getElementById('puzzle-input-field');
-  const feedback = document.getElementById('puzzle-feedback');
-  if (!input) return;
-  
-  const userAnswer = input.value.trim().toLowerCase();
-  
-  if (checkPuzzleAnswerLogic(userAnswer, ev.puzzle.answers)) {
-    feedback.textContent = '✓ ' + ev.puzzle.successMsg;
-    feedback.className = 'puzzle-feedback feedback-success';
-    
-    collectEvidence(ev, scene);
-    
-    const li = document.querySelector(`[data-evid="${evId}"]`);
-    if (li) {
-      li.classList.add('collected');
-      li.onclick = null;
-      const evBody = li.querySelector('.ev-body');
-      if (evBody && !evBody.querySelector('.ev-collected-tag')) {
-        evBody.innerHTML += '<div class="ev-collected-tag">✓ Evidência coletada</div>';
-      }
+  const puzzleSection = document.getElementById('puzzle-section');
+
+  if (evidence.puzzle) {
+    puzzleSection.classList.remove('hidden');
+    document.getElementById('puzzle-label').textContent = evidence.puzzle.label;
+    document.getElementById('puzzle-question').textContent = evidence.puzzle.question;
+    document.getElementById('puzzle-answer').value = '';
+    document.getElementById('puzzle-answer').placeholder = 'Digite sua resposta...';
+    document.getElementById('puzzle-feedback').textContent = '';
+    document.getElementById('puzzle-feedback').className = '';
+
+    const answerInput = document.getElementById('puzzle-answer');
+    if (evidence.puzzle.requiresQR && !allQRPiecesCollected()) {
+      answerInput.disabled = true;
+      answerInput.placeholder = 'Complete o QR Code primeiro...';
+    } else {
+      answerInput.disabled = false;
     }
-    
-    input.disabled = true;
-    const confirmBtn = document.querySelector('.puzzle-box .btn');
-    if (confirmBtn) confirmBtn.disabled = true;
-    
-    showToast('🧩 Puzzle resolvido!');
-    addLog(`Puzzle resolvido: ${evId}`);
   } else {
-    feedback.textContent = '✗ Resposta incorreta. Tente novamente.';
-    feedback.className = 'puzzle-feedback feedback-error';
-    input.value = '';
-    input.focus();
+    puzzleSection.classList.add('hidden');
   }
+
+  showScreen('evidence-screen');
 }
 
-function showPuzzleHint(hint) {
-  showToast('💡 ' + hint);
-}
+function submitAnswer() {
+  const evidence = gameState.currentEvidence;
+  if (!evidence?.puzzle) return;
 
-function revealHint(id, el) {
-  if (el.classList.contains('revealed')) return;
-  el.classList.add('revealed');
-  el.querySelector('.hint-icon').textContent = '💡';
-  el.querySelector('.hint-cost').textContent = '';
-  el.querySelector('.hint-text').style.display = 'block';
-  gameState.hintsRevealed++;
-  addLog(`Dica ${id} revelada`);
-}
+  const input = document.getElementById('puzzle-answer');
+  const feedback = document.getElementById('puzzle-feedback');
+  const answer = input.value.trim();
 
-function makeAccusation() {
-  const suspectInput = document.getElementById('accusation-input').value.trim();
-  
-  if (!suspectInput) {
-    showToast('⚠️ Digite o nome do suspeito antes de acusar.');
+  if (!answer) {
+    feedback.textContent = 'Digite uma resposta.';
+    feedback.className = 'error';
     return;
   }
-  
-  clearInterval(gameState.timerInterval);
-  
-  const matchResult = matchSuspect(suspectInput, gameState.currentCase.suspects);
-  
-  const isWin = matchResult.matched && matchResult.suspect.id === gameState.currentCase.solutions.accusable;
-  
-  const revelacao = isWin ? gameState.currentCase.revelacao.win : gameState.currentCase.revelacao.lose;
-  revelacao.accusedName = suspectInput;
-  revelacao.matchedName = matchResult.matched ? matchResult.suspect.name : null;
-  
-  showRevealScreen(revelacao);
+
+  const result = PuzzleEngine.validateAnswer(answer, evidence.puzzle);
+
+  if (result.valid) {
+    feedback.textContent = result.message;
+    feedback.className = 'success';
+
+    if (!gameState.solvedPuzzles.includes(evidence.puzzle.id)) {
+      gameState.solvedPuzzles.push(evidence.puzzle.id);
+      addLog(`Puzzle resolvido: ${evidence.puzzle.label}`, 'puzzle-solved');
+
+      if (evidence.puzzle.qrPiece) {
+        collectQRPiece();
+      }
+    }
+
+    if (evidence.puzzle.requiresQR) {
+      setTimeout(() => {
+        showScreen('locale-screen');
+      }, 2000);
+    }
+  } else {
+    feedback.textContent = result.message;
+    feedback.className = 'error';
+    addLog(`Tentativa incorreta: ${answer}`, 'puzzle-failed');
+  }
 }
 
-function showRevealScreen(revelacao) {
-  document.getElementById('screen-game').style.display = 'none';
-  const revealScreen = document.getElementById('screen-reveal');
-  revealScreen.style.display = 'flex';
-  
-  document.getElementById('reveal-title').textContent = revelacao.title;
-  
-  const resultDiv = document.getElementById('reveal-result');
-  if (revelacao.accusedName) {
-    const matchedText = revelacao.matchedName 
-      ? `Você digitou "${revelacao.accusedName}" e identificou ${revelacao.matchedName}.`
-      : `Você digitou "${revelacao.accusedName}" mas não encontramos um suspeito com esse nome.`;
-    resultDiv.innerHTML = `
-      <div class="${revelacao === gameState.currentCase.revelacao.win ? 'result-win' : 'result-lose'}">${revelacao.result}</div>
-      <p style="margin-top:1rem; color:var(--text2);">${matchedText}</p>
-    `;
-  } else {
-    resultDiv.innerHTML = `<div class="${revelacao === gameState.currentCase.revelacao.win ? 'result-win' : 'result-lose'}">${revelacao.result}</div>`;
+function collectQRPiece() {
+  for (let i = 0; i < 4; i++) {
+    if (!gameState.qrPieces[i]) {
+      gameState.qrPieces[i] = true;
+      addLog(`Pedaço ${i + 1} do QR Code coletado!`, 'qr-collected');
+      updateQRProgress();
+      break;
+    }
   }
-  
-  document.getElementById('reveal-story').innerHTML = revelacao.story;
+}
+
+function updateQRProgress() {
+  const dots = document.querySelectorAll('.qr-dot');
+  dots.forEach((dot, index) => {
+    if (gameState.qrPieces[index]) {
+      dot.classList.add('collected');
+    } else {
+      dot.classList.remove('collected');
+    }
+  });
+
+  if (allQRPiecesCollected()) {
+    addLog('QR Code completo! Monte o QR e escaneie.', 'qr-complete');
+  }
+}
+
+function allQRPiecesCollected() {
+  return gameState.qrPieces.every(p => p);
+}
+
+function scanQR() {
+  const modal = document.getElementById('qr-modal');
+  modal.classList.remove('hidden');
+
+  const hintText = document.querySelector('.hint-text');
+  if (hintText) {
+    hintText.textContent = gameState.currentCase.qrHint.text;
+  }
+}
+
+function closeQRModal() {
+  document.getElementById('qr-modal').classList.add('hidden');
+  addLog('QR Code escaneado. Conhecimento adquirido.', 'qr-scanned');
+}
+
+function updateEvidenceList() {
+  const list = document.getElementById('evidences-list');
+  list.innerHTML = '';
+
+  gameState.collectedEvidences.forEach(ev => {
+    const li = document.createElement('li');
+    li.innerHTML = `${ev.icon} ${ev.name}`;
+    list.appendChild(li);
+  });
+}
+
+function showHints() {
+  const hints = gameState.currentCase?.hints || [];
+  const container = document.getElementById('hints-list');
+  container.innerHTML = '';
+
+  hints.forEach(hint => {
+    const item = document.createElement('div');
+    item.className = 'hint-item';
+    item.innerHTML = `
+      <div class="hint-title">${hint.title}</div>
+      <div class="hint-text">${hint.text}</div>
+      <div class="hint-cost">Custo: ${hint.cost} dica(s)</div>
+    `;
+    container.appendChild(item);
+  });
+
+  showScreen('hint-screen');
+}
+
+function showLog() {
+  const container = document.getElementById('log-content');
+  container.innerHTML = '';
+
+  gameState.log.forEach(entry => {
+    const div = document.createElement('div');
+    div.className = `log-entry ${entry.type || ''}`;
+    div.innerHTML = `<span class="log-time">${entry.time}</span> ${entry.message}`;
+    container.appendChild(div);
+  });
+
+  showScreen('log-screen');
+}
+
+function showAccusation() {
+  const suspects = gameState.currentCase?.suspects || [];
+  const motives = gameState.currentCase?.motives || [];
+
+  const suspectsContainer = document.getElementById('suspects-list');
+  suspectsContainer.innerHTML = '';
+
+  suspects.forEach(suspect => {
+    const card = document.createElement('div');
+    card.className = 'suspect-card';
+    card.innerHTML = `
+      <div class="suspect-avatar">${suspect.avatar}</div>
+      <div class="suspect-name">${suspect.name}</div>
+      <div class="suspect-role">${suspect.role}</div>
+    `;
+    card.addEventListener('click', () => selectSuspect(suspect.id, card));
+    suspectsContainer.appendChild(card);
+  });
+
+  const motivesContainer = document.getElementById('motive-options');
+  motivesContainer.innerHTML = '';
+
+  motives.forEach(motive => {
+    const btn = document.createElement('button');
+    btn.className = 'motive-btn';
+    btn.textContent = motive.label;
+    btn.addEventListener('click', () => selectMotive(motive.id, btn));
+    motivesContainer.appendChild(btn);
+  });
+
+  document.getElementById('accusation-summary').classList.add('hidden');
+  document.getElementById('btn-confirm-accusation').classList.add('hidden');
+
+  showScreen('accusation-screen');
+}
+
+function selectSuspect(suspectId, cardElement) {
+  gameState.selectedSuspect = suspectId;
+
+  document.querySelectorAll('.suspect-card').forEach(c => c.classList.remove('selected'));
+  cardElement.classList.add('selected');
+
+  updateAccusationSummary();
+}
+
+function selectMotive(motiveId, btnElement) {
+  gameState.selectedMotive = motiveId;
+
+  document.querySelectorAll('.motive-btn').forEach(b => b.classList.remove('selected'));
+  btnElement.classList.add('selected');
+
+  updateAccusationSummary();
+}
+
+function updateAccusationSummary() {
+  if (!gameState.selectedSuspect || !gameState.selectedMotive) return;
+
+  const suspect = gameState.currentCase.suspects.find(s => s.id === gameState.selectedSuspect);
+  const motive = gameState.currentCase.motives.find(m => m.id === gameState.selectedMotive);
+
+  document.getElementById('accusation-suspect').innerHTML = `<strong>Suspeito:</strong> ${suspect?.name}`;
+  document.getElementById('accusation-motive').innerHTML = `<strong>Motivo:</strong> ${motive?.label}`;
+
+  document.getElementById('accusation-summary').classList.remove('hidden');
+  document.getElementById('btn-confirm-accusation').classList.remove('hidden');
+}
+
+function confirmAccusation() {
+  if (!gameState.selectedSuspect || !gameState.selectedMotive) {
+    showModal('Atenção', 'Selecione um suspeito e um motivo.');
+    return;
+  }
+
+  const correct = gameState.selectedSuspect === gameState.currentCase.solutions.accusable &&
+                  gameState.selectedMotive === gameState.currentCase.solutions.motive;
+
+  endGame(correct);
+}
+
+function endGame(won) {
+  stopTimer();
+
+  const content = document.getElementById('result-content');
+  const revelacao = won ? gameState.currentCase.revelacao.win : gameState.currentCase.revelacao.lose;
+
+  content.className = won ? 'win' : 'lose';
+  content.innerHTML = `
+    <h2>${revelacao.title}</h2>
+    <p>${revelacao.result}</p>
+    <div id="result-story">${revelacao.story}</div>
+  `;
+
+  showScreen('result-screen');
+  addLog(won ? 'Caso resolvido! Acusação correta.' : 'Caso não resolvido. O culpado escapou.', won ? 'win' : 'lose');
 }
 
 function restartGame() {
-  document.getElementById('screen-reveal').style.display = 'none';
-  document.getElementById('screen-case-select').style.display = 'flex';
-  document.getElementById('timer-display').classList.remove('urgent');
+  stopTimer();
+  gameState.gameStarted = false;
+  showScreen('intro-screen');
 }
 
-window.addEventListener('load', () => {
-  document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        overlay.classList.remove('open');
-        document.body.style.overflow = '';
-        renderScenes();
-      }
-    });
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+}
+
+function showModal(title, message) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-message').textContent = message;
+  document.getElementById('modal-container').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-container').classList.add('hidden');
+}
+
+function addLog(message, type = '') {
+  const now = new Date();
+  const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+  gameState.log.unshift({
+    time,
+    message,
+    type
   });
-});
+}
+
+document.addEventListener('DOMContentLoaded', initGame);

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materiais Impressos - Caso Blackwood</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: white;
+      color: #333;
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 1cm;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .envelope-header {
+      text-align: center;
+      border: 3px double #333;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      background: #f5f5f5;
+    }
+
+    .envelope-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .envelope-header .case-name {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .instructions {
+      background: #fffde7;
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .instructions strong {
+      color: #c62828;
+    }
+
+    .fragments {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .fragment {
+      border: 2px solid #333;
+      padding: 1rem;
+      background: white;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: cut;
+    }
+
+    .fragment-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .fragment-content {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      font-family: 'Times New Roman', serif;
+      font-style: italic;
+    }
+
+    .fragment-back {
+      background: #f9f9f9;
+    }
+
+    .table-puzzle {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .table-puzzle th,
+    .table-puzzle td {
+      border: 1px solid #333;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .table-puzzle th {
+      background: #333;
+      color: white;
+    }
+
+    .map-container {
+      border: 2px solid #333;
+      padding: 1rem;
+      background: #f5f5f5;
+      margin: 1rem 0;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 2px;
+      background: #ccc;
+      padding: 2px;
+    }
+
+    .map-cell {
+      background: white;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      border: 1px solid #eee;
+    }
+
+    .map-cell.wall {
+      background: #333;
+    }
+
+    .map-cell.door {
+      background: #8b4513;
+    }
+
+    .map-cell.escritorio {
+      background: #ffcccc;
+    }
+
+    .map-cell.helena {
+      background: #cce5ff;
+    }
+
+    .scale-bar {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .puzzle-box {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fafafa;
+    }
+
+    .puzzle-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+
+    .puzzle-content {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .clock-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .clock-card {
+      border: 2px solid #333;
+      padding: 1rem;
+      width: 150px;
+      text-align: center;
+      background: white;
+    }
+
+    .clock-face {
+      width: 80px;
+      height: 80px;
+      border: 3px solid #333;
+      border-radius: 50%;
+      margin: 0 auto 0.5rem;
+      position: relative;
+    }
+
+    .clock-name {
+      font-weight: bold;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .hint-box {
+      background: #e3f2fd;
+      border: 1px solid #2196f3;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .fragments-linear {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .fragment-linear {
+      border: 2px solid #333;
+      padding: 1rem 1.5rem;
+      background: white;
+      font-family: 'Times New Roman', serif;
+      font-size: 1rem;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        padding: 0;
+      }
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #333;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(13, 1fr);
+      gap: 0;
+      margin: 1rem 0;
+      border: 2px solid #333;
+    }
+
+    .code-cell {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .code-cell.header {
+      background: #333;
+      color: white;
+      font-weight: bold;
+    }
+
+    .enigma-box {
+      border: 3px double #c62828;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fffde7;
+    }
+
+    .enigma-box h3 {
+      color: #c62828;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .fragments-shuffled {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .shuffled-fragment {
+      border: 2px dashed #333;
+      padding: 0.75rem 1rem;
+      background: white;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENVELOPE A: CARTA RASGADA -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE A</h1>
+    <div class="case-name">Caso Blackwood — Carta Rasgada</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Recorte os fragmentos abaixo ao longo das linhas pontilhadas. 
+    Monte-os na ordem correta usando os números no verso para revelar a mensagem completa.
+  </div>
+
+  <div class="fragments">
+    <div class="fragment">
+      <div class="fragment-number">1</div>
+      <div class="fragment-content">"...nosso acordo"</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 4)</div>
+    </div>
+    <div class="fragment fragment-back">
+      <div class="fragment-number">2</div>
+      <div class="fragment-content">"secreto de"</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 2)</div>
+    </div>
+    <div class="fragment">
+      <div class="fragment-number">3</div>
+      <div class="fragment-content">"em ___ de 2025"</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 3)</div>
+    </div>
+    <div class="fragment fragment-back">
+      <div class="fragment-number">4</div>
+      <div class="fragment-content">"Firmado"</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 1)</div>
+    </div>
+    <div class="fragment">
+      <div class="fragment-number">5</div>
+      <div class="fragment-content">"entre E.B. e M.V."</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 5)</div>
+    </div>
+    <div class="fragment fragment-back">
+      <div class="fragment-number">6</div>
+      <div class="fragment-content">"sobre as joias"</div>
+      <div style="margin-top: 1rem; font-size: 0.7rem; color: #999;">(verso: 6)</div>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Usando os fragmentos numerados, monte a mensagem na ordem correta.</strong><br><br>
+      Qual é o MÊS mencionado no acordo?<br>
+      <em>(Responda em português: janeiro, fevereiro, março...)</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE B: FICHAS DE HORÁRIO -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE B</h1>
+    <div class="case-name">Caso Blackwood — Fichas de Horário</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Recorte as fichas abaixo. Cada uma mostra o horário em que 
+    um suspeito saiu da sala de jantar, conforme registrado no sistema de segurança.
+  </div>
+
+  <div class="clock-cards">
+    <div class="clock-card">
+      <div style="font-size: 1.2rem;">🕐</div>
+      <div style="font-size: 0.8rem; margin-top: 0.5rem;">22:47</div>
+      <div class="clock-name">Eduardo (vítima)</div>
+    </div>
+    <div class="clock-card">
+      <div style="font-size: 1.2rem;">🕑</div>
+      <div style="font-size: 0.8rem; margin-top: 0.5rem;">22:51</div>
+      <div class="clock-name">Diana</div>
+    </div>
+    <div class="clock-card">
+      <div style="font-size: 1.2rem;">🕒</div>
+      <div style="font-size: 0.8rem; margin-top: 0.5rem;">22:55</div>
+      <div class="clock-name">Marcus</div>
+    </div>
+    <div class="clock-card">
+      <div style="font-size: 1.2rem;">🕓</div>
+      <div style="font-size: 0.8rem; margin-top: 0.5rem;">22:53</div>
+      <div class="clock-name">Helena</div>
+    </div>
+    <div class="clock-card">
+      <div style="font-size: 1.2rem;">🕔</div>
+      <div style="font-size: 0.8rem; margin-top: 0.5rem;">22:49</div>
+      <div class="clock-name">Theo</div>
+    </div>
+  </div>
+
+  <div class="hint-box">
+    <strong>💡 Depoimentos dos suspeitos:</strong><br>
+    • Diana: "Eu saí logo depois do Eduardo"<br>
+    • Marcus: "Saí pouco depois de Diana"<br>
+    • Helena: "Eu saí entre Theo e Marcus"<br>
+    • Theo: "Saí imediatamente após a vítima"
+  </div>
+
+    <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Ordene os suspeitos do primeiro ao último a sair:</strong><br><br>
+      1º: _______ &nbsp;&nbsp; 2º: _______ &nbsp;&nbsp; 3º: _______ &nbsp;&nbsp; 4º: _______ &nbsp;&nbsp; 5º: _______<br><br>
+      <strong>Quem foi o SEGUNDO a sair da sala de jantar?</strong><br>
+      <em>(Dica: Use os relógios E os depoimentos para determinar a ordem correta)</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE C: CIFRA DE SUBSTITUIÇÃO -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE C</h1>
+    <div class="case-name">Caso Blackwood — Código Secreto</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Use a tabela abaixo para decodificar a palavra secreta.
+    Cada número corresponde a uma letra do alfabeto (A=1, B=2, C=3, etc.)
+  </div>
+
+  <table class="table-puzzle">
+    <tr>
+      <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th>
+    </tr>
+    <tr>
+      <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td>
+    </tr>
+    <tr>
+      <th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th>
+    </tr>
+    <tr>
+      <td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td>
+    </tr>
+  </table>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">🔐 Código Encontrado no Livro</div>
+    <div style="text-align: center; font-size: 1.5rem; font-family: monospace; letter-spacing: 5px; margin: 1.5rem 0;">
+      <strong>3 - 15 - 2 - 18 - 5</strong>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Decodifique o número usando a tabela acima.</strong><br><br>
+      <strong>Qual é a palavra secreta?</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE D: PLANTA DA MANSÃO -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE D</h1>
+    <div class="case-name">Caso Blackwood — Planta da Mansão</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Use a planta abaixo para calcular distâncias. 
+    A escala é 1 cm = 2 metros.
+  </div>
+
+  <div class="map-container">
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background: #ffcccc;"></div>
+        <span>Escritório</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #cce5ff;"></div>
+        <span>Quarto Helena</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #fff;"></div>
+        <span>Corredor</span>
+      </div>
+    </div>
+
+    <div style="text-align: center; border: 2px solid #333; padding: 1rem; margin: 1rem 0;">
+      <div style="display: flex; justify-content: space-around;">
+        <div style="text-align: center;">
+          <div style="width: 80px; height: 60px; background: #cce5ff; border: 2px solid #333; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+            <span style="font-size: 0.7rem;">HELENA</span>
+          </div>
+          <div style="font-size: 0.7rem; margin-top: 0.5rem;">Suíte</div>
+        </div>
+        
+        <div style="display: flex; align-items: center;">
+          <div style="width: 40px; height: 4px; background: #333;"></div>
+          <div style="font-size: 0.7rem; padding: 0 0.5rem;">[passagem]</div>
+        </div>
+        
+        <div style="text-align: center;">
+          <div style="width: 80px; height: 60px; background: #ffcccc; border: 2px solid #333; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+            <span style="font-size: 0.7rem;">ESCRITÓRIO</span>
+          </div>
+          <div style="font-size: 0.7rem; margin-top: 0.5rem;">Eduardo</div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed #ccc;">
+        <strong>Medição da Passagem Secreta:</strong><br><br>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 1rem;">
+          <div style="width: 70px; height: 4px; background: #c62828;"></div>
+          <span style="font-size: 0.8rem;">= Passagem (___ cm no mapa)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-bar">
+      <strong>Escala:</strong> 1 cm = 2 metros<br>
+      <div style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; align-items: center;">
+        <div style="width: 50px; height: 3px; background: #333;"></div>
+        <span style="font-size: 0.8rem;">= 1 metro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Meça a passagem secreta na planta (em centímetros) e calcule a distância real em metros.</strong><br><br>
+      <strong>Distância real = ___ metros</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE E: ENIGMA FINAL -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE E</h1>
+    <div class="case-name">Caso Blackwood — Fragmentos do Enigma Final</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Estes fragmentos foram encontrados espalhados pela mansão. 
+    Quando combinados com as pistas coletadas, revelam onde a segunda chave do cofre estava escondida.
+  </div>
+
+  <div class="fragments">
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">🍷</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"O vinho foi envenenado"</div>
+    </div>
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">📗</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"As receitas guardam segredos"</div>
+    </div>
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">🔑</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"A chave copia outra"</div>
+    </div>
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">💍</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"As joias sumiram no carro"</div>
+    </div>
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">🚪</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"A saída foi pela cozinha"</div>
+    </div>
+    <div class="fragment">
+      <div style="font-size: 1.5rem;">📋</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem;">"Os lugares de Theo e Marcus"<br>foram os últimos"</div>
+    </div>
+  </div>
+
+  <div class="enigma-box">
+    <h3>🔍 Análise Combinada</h3>
+    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Considerando TODAS as pistas coletadas:</p>
+    <ul style="font-size: 0.85rem; margin-left: 1.5rem; line-height: 1.8;">
+      <li>O frasco de ervas estava na <strong>cozinha</strong></li>
+      <li>O livro de receitas era de <strong>Theo</strong></li>
+      <li>A bolsa de joias foi encontrada no carro de <strong>Marcus</strong></li>
+      <li>A chave do cofre foi copiada por alguém com acesso</li>
+    </ul>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta Final</div>
+    <div class="puzzle-content">
+      <strong>Onde estava escondida a segunda chave do cofre?</strong><br><br>
+      <em>Dica: Combine as informações. Quem tinha acesso à cozinha E ao cofre?</em><br><br>
+      <strong>Resposta: ___________________________</strong>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

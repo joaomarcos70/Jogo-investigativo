@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel - Envelope 2: Os Guardanapos</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #1a237e; padding: 1.5rem; margin-bottom: 1.5rem; background: #e8eaf6; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #3949ab; }
+    .instructions { background: #fffde7; border: 2px solid #fbc02d; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #f57f17; }
+    .table-layout { width: 100%; max-width: 500px; margin: 1.5rem auto; border-collapse: collapse; }
+    .table-layout td { border: 2px solid #333; padding: 1rem; text-align: center; vertical-align: middle; }
+    .table-layout .candelabro { background: #fff3e0; font-size: 2rem; }
+    .napkin { background: white; border: 2px solid #8b4513; padding: 0.5rem; border-radius: 4px; }
+    .napkin .initials { font-size: 1.2rem; font-weight: bold; }
+    .napkin .name { font-size: 0.8rem; color: #666; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 2</h1>
+      <div class="subtitle">Caso Hotel — Os Guardanapos</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> O diagrama mostra a disposição dos guardanapos na mesa do jantar.
+      Cada guardanapo tem as iniciais do convidado bordadas. Observe a posição de cada um
+      em relação ao candelabro (centro da mesa) e determine a relação espacial.
+    </div>
+
+    <table class="table-layout">
+      <tr>
+        <td colspan="5" class="candelabro">🕯️ (Centro)</td>
+      </tr>
+      <tr>
+        <td class="napkin">
+          <div class="initials">B.M.</div>
+          <div class="name">Beatriz</div>
+        </td>
+        <td class="napkin">
+          <div class="initials">C.L.</div>
+          <div class="name">Carlos</div>
+        </td>
+        <td class="napkin">
+          <div class="initials">V.M.</div>
+          <div class="name">Victor</div>
+        </td>
+        <td class="napkin">
+          <div class="initials">R.F.</div>
+          <div class="name">???</div>
+        </td>
+        <td class="napkin">
+          <div class="initials">F.R.</div>
+          <div class="name">Fátíma</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Analise a disposição dos guardanapos na mesa:</strong><br><br>
+        • Victor (V.M.) está no centro da fileira<br>
+        • R.F. está ao lado de Victor<br>
+        • Os outros estão distribuídos<br><br>
+        <strong>Qual é a posição de R.F. em relação a Victor?</strong><br><br>
+        <strong>Resposta: ________________________</strong><br><br>
+        <em>(Dica: R.F. estava sentado em posição de acesso direto ao copo de Victor...)</em>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "Em uma mesa de jantar formal, a pessoa sentada ao lado de outra tem acesso direto à bebida dessa pessoa. O guardanapo de R.F. foi encontrado na suíte de Victor."
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 2 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

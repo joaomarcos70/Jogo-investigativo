@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel - Envelope 1: Registro de Acesso</title>
+  <style>
+    @page { size: A4; margin: 1cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; background: white; color: #333; line-height: 1.6; }
+    .page { padding: 1.5cm; min-height: 100vh; }
+    .header { text-align: center; border: 3px double #1a237e; padding: 1.5rem; margin-bottom: 1.5rem; background: #e8eaf6; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 3px; }
+    .header .subtitle { font-size: 1rem; color: #3949ab; }
+    .instructions { background: #fffde7; border: 2px solid #fbc02d; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .instructions strong { color: #f57f17; }
+    .table-puzzle { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .table-puzzle th, .table-puzzle td { border: 2px solid #333; padding: 0.75rem; text-align: center; }
+    .table-puzzle th { background: #1a237e; color: white; }
+    .table-puzzle td { background: white; }
+    .table-puzzle tr.suspect { background: #ffcdd2; }
+    .timeline { display: flex; justify-content: space-between; margin: 1.5rem 0; padding: 1rem; background: #f5f5f5; border: 1px solid #ccc; }
+    .timeline-item { text-align: center; }
+    .timeline-item .time { font-weight: bold; font-size: 1.1rem; }
+    .timeline-item .event { font-size: 0.8rem; color: #666; }
+    .puzzle-box { border: 2px solid #333; padding: 1.5rem; margin: 1.5rem 0; background: #fafafa; }
+    .puzzle-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .puzzle-content { font-size: 1rem; line-height: 1.8; }
+    .hint-box { background: #e3f2fd; border: 1px solid #2196f3; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    .qr-section { text-align: center; margin-top: 2rem; padding: 1.5rem; border: 2px dashed #ccc; background: #f9f9f9; }
+    .qr-placeholder { width: 150px; height: 150px; border: 2px dashed #999; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>📧 ENVELOPE 1</h1>
+      <div class="subtitle">Caso Hotel — Registro de Acesso</div>
+    </div>
+
+    <div class="instructions">
+      <strong>⚠️ INSTRUÇÕES:</strong> O registro eletrônico da suíte 1501 mostra todos os acessos.
+      Identifique o ÚLTIMO acesso registrado na noite do crime. Este dado é crucial para determinar
+      quem esteve com a vítima por último.
+    </div>
+
+    <table class="table-puzzle">
+      <tr>
+        <th>Horário</th>
+        <th>Suite</th>
+        <th>Hóspede</th>
+        <th>Tipo de Acesso</th>
+      </tr>
+      <tr>
+        <td>14:30</td>
+        <td>1501</td>
+        <td>Victor Mendes</td>
+        <td>Entrada (chave física)</td>
+      </tr>
+      <tr>
+        <td>18:45</td>
+        <td>1501</td>
+        <td>Beatriz Mendes</td>
+        <td>Entrada (chave eletrônica)</td>
+      </tr>
+      <tr>
+        <td>19:20</td>
+        <td>1501</td>
+        <td>Beatriz Mendes</td>
+        <td>Saída</td>
+      </tr>
+      <tr>
+        <td>21:15</td>
+        <td>1501</td>
+        <td>Renato Ferraz</td>
+        <td>Entrada (chave eletrônica)</td>
+      </tr>
+      <tr>
+        <td>21:45</td>
+        <td>1501</td>
+        <td>Renato Ferraz</td>
+        <td>Saída</td>
+      </tr>
+      <tr>
+        <td>22:30</td>
+        <td>1501</td>
+        <td>Victor Mendes</td>
+        <td>Entrada (chave física)</td>
+      </tr>
+      <tr class="suspect">
+        <td>23:42</td>
+        <td>1501</td>
+        <td>??? (CHAVE MESTRA)</td>
+        <td>Entrada SUSPEITA</td>
+      </tr>
+      <tr>
+        <td>00:15</td>
+        <td>1501</td>
+        <td>Victor Mendes</td>
+        <td>Entrada (??? - inconsistente)</td>
+      </tr>
+    </table>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">23:30</div>
+        <div class="event">Falha nas câmeras</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">23:42</div>
+        <div class="event">Último acesso registrado</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">00:17</div>
+        <div class="event">Falha resolvida</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">07:15</div>
+        <div class="event">Corpo encontrado</div>
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+      <div class="puzzle-content">
+        <strong>Qual foi o ÚLTIMO horário de acesso registrado na suíte 1501 antes do corpo ser encontrado?</strong><br><br>
+        <strong>Horário: ________</strong><br><br>
+        <em>(Dica: O acesso às 00:15 parece inconsistente — Victor já estava morto neste horário...)</em>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <strong>💡 Nota do detetive:</strong><br>
+      "A chave mestra é usada por funcionários do hotel, não hóspedes. Quem tinha acesso master às 23:42?"
+    </div>
+
+    <div class="qr-section">
+      <strong>🧩 PEDAÇO DO QR CODE</strong><br>
+      <small>Recorte e guarde. Complete o QR code ao resolver todos os puzzles.</small>
+      <div class="qr-placeholder">[Pedaço 1 do QR]</div>
+    </div>
+  </div>
+</body>
+</html>

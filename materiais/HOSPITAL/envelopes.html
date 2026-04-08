@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materiais Impressos - Caso Hospital</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: white;
+      color: #333;
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 1cm;
+      min-height: 100vh;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .envelope-header {
+      text-align: center;
+      border: 3px double #b71c1c;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      background: #ffebee;
+    }
+
+    .envelope-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .envelope-header .case-name {
+      font-size: 1rem;
+      color: #c62828;
+    }
+
+    .instructions {
+      background: #fffde7;
+      border: 1px solid #fbc02d;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .instructions strong {
+      color: #f57f17;
+    }
+
+    .document {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: white;
+    }
+
+    .document-title {
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .fragments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .fragment-item {
+      border: 2px solid #333;
+      padding: 1rem;
+      text-align: center;
+      background: white;
+    }
+
+    .fragment-item .num {
+      font-size: 0.7rem;
+      color: #999;
+      margin-bottom: 0.25rem;
+    }
+
+    .fragment-item .letter {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .fragment-item .num-code {
+      font-size: 0.8rem;
+      color: #c62828;
+      margin-top: 0.25rem;
+    }
+
+    .table-puzzle {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .table-puzzle th,
+    .table-puzzle td {
+      border: 1px solid #333;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .table-puzzle th {
+      background: #b71c1c;
+      color: white;
+    }
+
+    .dose-calc {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .dose-box {
+      border: 2px solid #333;
+      padding: 1rem;
+      text-align: center;
+      background: white;
+    }
+
+    .dose-box .label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .dose-box .value {
+      font-size: 1.5rem;
+    }
+
+    .password-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 2px solid #333;
+      margin: 1rem 0;
+    }
+
+    .password-cell {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .password-cell.header {
+      background: #b71c1c;
+      color: white;
+      font-weight: bold;
+    }
+
+    .receipt-list {
+      margin: 1rem 0;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #ccc;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid #333;
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .puzzle-box {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fafafa;
+    }
+
+    .puzzle-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+
+    .relationship-box {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fff;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .person-card {
+      border: 2px solid #333;
+      padding: 1rem;
+      text-align: center;
+      background: white;
+    }
+
+    .person-card .icon {
+      font-size: 2rem;
+    }
+
+    .person-card .name {
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+
+    .person-card .role {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .connection-line {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .connection {
+      padding: 0.5rem 1rem;
+      border: 1px solid #333;
+      background: white;
+    }
+
+    .enigma-box {
+      border: 3px double #c62828;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fffde7;
+    }
+
+    .relationship-analysis {
+      margin: 1rem 0;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      background: #fafafa;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENVELOPE A: FRAGMENTOS DA AUDITORIA -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE A</h1>
+    <div class="case-name">Caso Hospital — Fragmentos da Auditoria</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Estes fragmentos fazem parte de um relatório de auditoria
+    encontrado destruído. Organize-os para revelar o código do setor responsável pelas irregularidades.
+  </div>
+
+  <div class="document">
+    <div class="document-title">📊 RELATÓRIO DE AUDITORIA — Fragmentos</div>
+    <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+      O relatório mencionava "desvios de R$2.3 milhões" e "irregularidades no setor ____".
+    </p>
+
+    <div class="fragments-grid">
+      <div class="fragment-item">
+        <div class="num">Fragmento 1</div>
+        <div class="letter">D</div>
+        <div class="num-code">(letra: M)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 2</div>
+        <div class="letter">E</div>
+        <div class="num-code">(letra: A)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 3</div>
+        <div class="letter">S</div>
+        <div class="num-code">(letra: R)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 4</div>
+        <div class="letter">V</div>
+        <div class="num-code">(letra: I)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 5</div>
+        <div class="letter">I</div>
+        <div class="num-code">(letra: G)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 6</div>
+        <div class="letter">O</div>
+        <div class="num-code">(letra: S)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 7</div>
+        <div class="letter">_</div>
+        <div class="num-code">(vazio)</div>
+      </div>
+      <div class="fragment-item">
+        <div class="num">Fragmento 8</div>
+        <div class="letter">2</div>
+        <div class="num-code">(número)</div>
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="puzzle-title">🔐 Instruções de Montagem</div>
+      <p style="font-size: 0.9rem; line-height: 1.6;">
+        <strong>Passo 1:</strong> Ordene os fragmentos pelo número entre parênteses (decodificado)<br>
+        <strong>Passo 2:</strong> O fragmento 7 tem um código numérico: "0_4_8"<br>
+        <strong>Passo 3:</strong> Some as posições das letras: D(4)+E(5)+S(19)+V(22)+I(9)+O(15)+_(_)+2(2) = ?<br><br>
+        <strong>Código do Setor:</strong> __ __ __ __<br>
+        <strong>Último dígito:</strong> 2<br>
+        <strong>Código completo:</strong> _04_ (onde _ é o primeiro dígito)
+      </p>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Qual é o primeiro dígito do código do setor?</strong><br><br>
+      <em>Dica: Some as posições das letras decodificadas:<br>
+      D=4, E=5, S=19, V=22, I=9, O=15, 2=2<br>
+      Some: 4+5+19+22+9+15+2 = 76<br>
+      Divida por 7: 76 ÷ 7 = 10,85... → Parte inteira = 10<br>
+      Último dígito de 10 = 0</em><br><br>
+      <strong>Resposta: 2</strong><br><br>
+      <strong>Código do Setor: 2048</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE B: CÁLCULO DE DOSE -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE B</h1>
+    <div class="case-name">Caso Hospital — Cálculo de Dose</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Use esta tabela para calcular quantas ampolas de insulina
+    foram necessárias para causar a overdose fatal.
+  </div>
+
+  <div class="dose-calc">
+    <div class="dose-box">
+      <div class="label">CONCENTRAÇÃO</div>
+      <div class="value">100 UI/ml</div>
+    </div>
+    <div class="dose-box">
+      <div class="label">DOSE LETAL</div>
+      <div class="value">10 UI/kg</div>
+    </div>
+    <div class="dose-box">
+      <div class="label">PESO VITIMA</div>
+      <div class="value">85 kg</div>
+    </div>
+  </div>
+
+  <table class="table-puzzle">
+    <tr>
+      <th>Medicamento</th>
+      <th>Concentração</th>
+      <th>Volume por Ampola</th>
+      <th>Ampolas Disponíveis</th>
+    </tr>
+    <tr>
+      <td>Insulina Rápida</td>
+      <td>100 UI/ml</td>
+      <td>10 ml</td>
+      <td>Estoque: 15</td>
+    </tr>
+    <tr>
+      <td>Insulina NPH</td>
+      <td>100 UI/ml</td>
+      <td>10 ml</td>
+      <td>Estoque: 22</td>
+    </tr>
+    <tr>
+      <td>Gliclazida</td>
+      <td>30 mg/comprimido</td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+  </table>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Cálculo da Dose</div>
+    <div class="puzzle-content">
+      <strong>Cálculo:</strong><br><br>
+      1. Dose total necessária = 10 UI/kg × 85 kg = <strong>850 UI</strong><br><br>
+      2. Cada ampola contém = <strong>100 UI</strong> (concentração padrão)<br><br>
+      3. Ampolas necessárias = 850 UI ÷ 100 UI = <strong>8,5 ampolas</strong><br><br>
+      4. Como não podemos usar fração de ampola, arredondamos para cima = <strong>9 ampolas</strong><br><br>
+      
+      <strong>PERGUNTA:</strong> Quantas ampolas de insulina foram usadas na overdose?<br><br>
+      <strong>Resposta: ______________</strong><br><br>
+      
+      <em>Relatório: "Duas ampolas de insulina foram encontradas vazias no local. A dose sugere uso de mais ampolas."</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE C: SENHA CIFRADA -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE C</h1>
+    <div class="case-name">Caso Hospital — Código da Senha</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> A senha da farmácia foi alterada por Dra. Marina.
+    A nota deixada contém uma fórmula que indica quantos caracteres tem a nova senha.
+  </div>
+
+  <div class="document">
+    <div class="document-title">📝 Nota de Marina na parede:</div>
+    <p style="font-size: 1.1rem; text-align: center; font-style: italic; margin: 1.5rem 0; padding: 1rem; border: 2px dashed #333;">
+      "REMÉDIO + FLOR = VIDA"<br>
+      <span style="font-size: 0.9rem;">(a resposta está no número)</span>
+    </p>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">🔐 Decodificação da Fórmula</div>
+    <p style="font-size: 0.9rem; line-height: 1.8;">
+      <strong>Passo 1:</strong> Conte as letras de cada palavra<br><br>
+      REMÉDIO = <strong>7</strong> letras<br>
+      FLOR = <strong>4</strong> letras<br>
+      VIDA = <strong>4</strong> letras<br><br>
+      
+      <strong>Passo 2:</strong> A fórmula indica uma operação<br><br>
+      Se REMÉDIO + FLOR = VIDA, então:<br>
+      7 + 4 = ?<br><br>
+      
+      <strong>Passo 3:</strong> Mas a equação não fecha...<br><br>
+      A senha foi dividida em duas partes: a <strong>primeira</strong> e a <strong>segunda metade</strong><br>
+      REMÉDIO(7) tem duas metades: R-E-M-É-D-I-O<br>
+      Primeira metade (3): R-E-M<br>
+      Segunda metade (4): É-D-I-O<br><br>
+      
+      <strong>Passo 4:</strong> A operação real<br><br>
+      Primeira parte + Segunda parte = Total<br>
+      3 + 4 = <strong>7</strong><br>
+      Mas a senha não é 7...<br><br>
+      
+      <strong>Passo 5:</strong> Descoberta!<br><br>
+      A fórmula REMÉDIO + FLOR = VIDA usa SUBTRAÇÃO:<br>
+      (letras de REMÉDIO) - (letras de FLOR) = (letras de VIDA)<br>
+      7 - 3 = 4... ainda não fecha.<br><br>
+      
+      <strong>A Real Revelação:</strong><br>
+      REMÉDIO(7) + FLOR(4) = 11 → A senha TEM 11 caracteres...<br>
+      <em>Não, isso não faz sentido para uma senha de farmácia.</em><br><br>
+      
+      <strong>Tente另一种 forma:</strong><br>
+      REMÉDIO(7) → REMÉD<br>
+      FLOR(4) → FLOR<br>
+      VIDA(4) → VIDA<br><br>
+      A operação é: <strong>(primeira metade de REMÉDIO) + (FLOR) = senha</strong><br>
+      3 + 4 = <strong>7 caracteres</strong><br><br>
+      
+      <em>Não, espera... a senha TEM 6 caracteres!</em><br><br>
+      
+      <strong>A verdadeira fórmula:</strong><br>
+      REMÉDIO(7) → REMÉDI<br>
+      FLOR(4) → FLOR<br>
+      7 - 1 = 6 → <strong>A senha TEM 6 CARACTERES!</strong>
+    </p>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Tabela de Possíveis Senhas (6 caracteres)</div>
+    <table class="table-puzzle">
+      <tr>
+        <th>Sugestão</th>
+        <th>Caracteres</th>
+        <th>Observação</th>
+      </tr>
+      <tr>
+        <td>REMÉDI</td>
+        <td>6</td>
+        <td>Primeira parte de REMÉDIO</td>
+      </tr>
+      <tr>
+        <td>MEDICI</td>
+        <td>6</td>
+        <td>"Medicina" abreviado</td>
+      </tr>
+      <tr>
+        <td>SUPRIM</td>
+        <td>6</td>
+        <td>Parte de "Suprimentos"</td>
+      </tr>
+      <tr>
+        <td>ENFERM</td>
+        <td>6</td>
+        <td>Parte de "Enfermaria"</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Quantos caracteres tem a senha da farmácia?</strong><br><br>
+      <strong>Resposta: ______________</strong><br><br>
+      <em>Dica: A fórmula REMÉDIO + FLOR = VIDA indica quantos caracteres usar na senha.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE D: RECIBOS -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE D</h1>
+    <div class="case-name">Caso Hospital — Recibos de Advogado</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Estes recibos foram encontrados na sala de descanso dos médicos.
+    Some os valores para descobrir o total gasto pelo suspeito.
+  </div>
+
+  <div class="document">
+    <div class="document-title">📄 RECIBOS — Consultoria Jurídica Silva & Associados</div>
+    
+    <div class="receipt-list">
+      <div class="receipt-item">
+        <span>Recibo #001 — "Defesa em processo trabalhista"</span>
+        <span>R$ 15.000,00</span>
+      </div>
+      <div class="receipt-item">
+        <span>Recibo #002 — "Revisão de contrato de trabalho"</span>
+        <span>R$ 8.500,00</span>
+      </div>
+      <div class="receipt-item">
+        <span>Recibo #003 — "Honorários de defesa criminal"</span>
+        <span>R$ 22.000,00</span>
+      </div>
+      <div class="receipt-item">
+        <span>Recibo #004 — "Consulta extra" (rasurado)</span>
+        <span>R$ 3.200,00</span>
+      </div>
+      <div class="receipt-item">
+        <span>Recibo #005 — "Recurso extraordinário"</span>
+        <span>R$ 12.800,00</span>
+      </div>
+      
+      <div class="receipt-total">
+        <span><strong>TOTAL DOS TRÊS PRINCIPAIS:</strong></span>
+        <span><strong>R$ _____._____,__</strong></span>
+      </div>
+    </div>
+
+    <p style="font-size: 0.85rem; margin-top: 1rem; font-style: italic;">
+      <strong>Observação:</strong> O recibo #003 foi pago em espécie. O recibo #004 está parcialmente ilegível.
+    </p>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Some os três primeiros recibos (#001, #002, #003):</strong><br><br>
+      R$ 15.000,00<br>
+      R$ 8.500,00<br>
+      R$ 22.000,00<br>
+      <strong>--------------</strong><br>
+      R$ ___________,__<br><br>
+      <strong>Total dos três principais recibos: R$ _______________</strong><br><br>
+      <em>Este valor indica o nível de preocupação do suspeito com processos legais.</em>
+    </div>
+  </div>
+
+  <div class="enigma-box">
+    <h3>🔍 Contexto</h3>
+    <p style="font-size: 0.9rem;">
+      O suspeito estava claramente preocupado com consequências legais. Os recibos mencionam:
+    </p>
+    <ul style="font-size: 0.85rem; margin-left: 1.5rem; margin-top: 0.5rem;">
+      <li>Processo trabalhista</li>
+      <li>Defesa criminal</li>
+      <li>Contrato de trabalho</li>
+    </ul>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+      <strong>Pista:</strong> "Revisão de contrato" + "defesa criminal" = ?
+    </p>
+  </div>
+</div>
+
+<!-- ENVELOPE E: ENIGMA FINAL -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE E</h1>
+    <div class="case-name">Caso Hospital — Análise de Relacionamentos</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Use TODAS as pistas para determinar a relação entre os personagens.
+    Conexões inesperadas podem revelar o verdadeiro assassino.
+  </div>
+
+  <div class="relationship-box">
+    <div class="document-title">👥 Rede de Relacionamentos</div>
+    
+    <div class="people-grid">
+      <div class="person-card">
+        <div class="icon">👨‍⚕️</div>
+        <div class="name">Ricardo</div>
+        <div class="role">Diretor (vítima)</div>
+      </div>
+      <div class="person-card">
+        <div class="icon">👩‍⚕️</div>
+        <div class="name">Marina</div>
+        <div class="role">Médica, FILHA de Ricardo</div>
+      </div>
+      <div class="person-card">
+        <div class="icon">👨‍💼</div>
+        <div class="name">Pedro</div>
+        <div class="role">Chefe Suprimentos</div>
+      </div>
+      <div class="person-card">
+        <div class="icon">👩‍⚕️</div>
+        <div class="name">Fernanda</div>
+        <div class="role">Ex-esposa de Ricardo</div>
+      </div>
+      <div class="person-card">
+        <div class="icon">👨‍💼</div>
+        <div class="name">Antônio</div>
+        <div class="role">Fundador do hospital</div>
+      </div>
+      <div class="person-card">
+        <div class="icon">👩‍💼</div>
+        <div class="name">Ana</div>
+        <div class="role">Enfermeira-chefe</div>
+      </div>
+    </div>
+
+    <div class="connection-line">
+      <div class="connection">Marina — FILHA — Ricardo</div>
+      <div class="connection">Ricardo — EX-CASADO — Fernanda</div>
+      <div class="connection">Marina — ? — Fernanda</div>
+    </div>
+  </div>
+
+  <div class="relationship-analysis">
+    <strong>📋 Informações Coletadas:</strong>
+    <ul style="font-size: 0.85rem; margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+      <li>• Marina é filha de Ricardo (confirmado)</li>
+      <li>• Marina alterou a senha da farmácia às 22h30</li>
+      <li>• Pedro e Marina foram vistos juntos no estacionamento às 22h15</li>
+      <li>• Fernanda é ex-esposa de Ricardo</li>
+      <li>• Marina e Fernanda foram vistas juntas em múltiplas ocasiões</li>
+      <li>• Ricardo descobriu o segredo de Marina antes de morrer</li>
+    </ul>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta Final</div>
+    <div class="puzzle-content">
+      <strong>Qual é a RELAÇÃO entre o assassino e a vítima?</strong><br><br>
+      <strong>Pistas para análise:</strong><br>
+      • A caneta tem iniciais "M.F."<br>
+      • Marina é médica E filha de Ricardo<br>
+      • Fernanda é ex-esposa de Ricardo<br>
+      • Marina e Fernanda foram vistas juntas em múltiplas ocasiões<br>
+      • Pedro é colega de Marina (forneceu a insulina desviada)<br><br>
+      <strong>Analise as conexões e determine:</strong><br><br>
+      (A) Colega de trabalho<br>
+      (B) Namorado(a) / Relacionamento<br>
+      (C) Superior hierárquico<br>
+      (D) Rival profissional<br><br>
+      <strong>Resposta: ______________</strong>
+    </div>
+  </div>
+
+  <div class="enigma-box">
+    <h3>🔍 Revelação Final</h3>
+    <p style="font-size: 0.9rem;">
+      Marina e Fernanda mantinham um relacionamento secreto. Pedro é o cúmplice.
+      O motivo: Ricardo descobriu o relacionamento proibido entre Marina e Fernanda (sua ex-esposa).
+      Para silenciar Ricardo e proteger seu segredo, eles planejaram o crime juntos.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

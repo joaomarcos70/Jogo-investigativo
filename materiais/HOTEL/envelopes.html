@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materiais Impressos - Caso Hotel</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: white;
+      color: #333;
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 1cm;
+      min-height: 100vh;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .envelope-header {
+      text-align: center;
+      border: 3px double #1a237e;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      background: #e8eaf6;
+    }
+
+    .envelope-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .envelope-header .case-name {
+      font-size: 1rem;
+      color: #3949ab;
+    }
+
+    .instructions {
+      background: #fffde7;
+      border: 1px solid #fbc02d;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .instructions strong {
+      color: #f57f17;
+    }
+
+    .document {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: white;
+    }
+
+    .document-title {
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .testament-text {
+      font-family: 'Times New Roman', serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .crossed-out {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .highlight {
+      background: #ffeb3b;
+      font-weight: bold;
+      padding: 0 0.25rem;
+    }
+
+    .table-puzzle {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .table-puzzle th,
+    .table-puzzle td {
+      border: 1px solid #333;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .table-puzzle th {
+      background: #1a237e;
+      color: white;
+    }
+
+    .puzzle-box {
+      border: 2px solid #333;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fafafa;
+    }
+
+    .puzzle-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .access-card {
+      border: 2px solid #333;
+      padding: 0.75rem;
+      text-align: center;
+      background: white;
+    }
+
+    .access-card .time {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .access-card .name {
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    .dna-box {
+      border: 2px solid #333;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .dna-profile {
+      display: flex;
+      justify-content: space-around;
+      margin: 1rem 0;
+    }
+
+    .dna-item {
+      text-align: center;
+      padding: 1rem;
+      border: 2px solid #333;
+      width: 120px;
+    }
+
+    .dna-item .label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .dna-item .blood {
+      font-size: 1.5rem;
+    }
+
+    .initials-grid {
+      display: grid;
+      grid-template-columns: repeat(13, 1fr);
+      gap: 0;
+      border: 2px solid #333;
+    }
+
+    .initials-cell {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .initials-cell.header {
+      background: #1a237e;
+      color: white;
+      font-weight: bold;
+    }
+
+    .professions-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .profession-item {
+      border: 1px solid #333;
+      padding: 0.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .profession-item .num {
+      font-weight: bold;
+      width: 30px;
+    }
+
+    .exit-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .exit-option {
+      border: 2px solid #333;
+      padding: 1rem;
+      text-align: center;
+      background: white;
+    }
+
+    .exit-option .letter {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .exit-option .desc {
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .enigma-box {
+      border: 3px double #c62828;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #fffde7;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #333;
+    }
+
+    .timeline-item {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+      background: white;
+      padding: 0 0.5rem;
+    }
+
+    .timeline-item .time {
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .timeline-item .event {
+      font-size: 0.7rem;
+      margin-top: 0.25rem;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENVELOPE A: TESTAMENTO CODIFICADO -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE A</h1>
+    <div class="case-name">Caso Hotel — Código do Testamento</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Este documento foi encontrado no cofre da vítima. 
+    Algumas palavras foram tachadas. Use a clave de decodificação para descobrir o nome do beneficiário.
+  </div>
+
+  <div class="document">
+    <div class="document-title">📜 TESTAMENTO PARTICULAR — Victor Mendes</div>
+    <div class="testament-text">
+      Eu, <span class="crossed-out">Beatriz Mendes</span> <span class="highlight">_____ _____</span>, 
+      <span class="crossed-out">Carlos Lima</span> <span class="highlight">_____ _____</span> e 
+      <span class="crossed-out">Fátíma Rodrigues</span> <span class="highlight">_____ _____</span>, 
+      deixo a totalidade do meu patrimônio da seguinte forma:<br><br>
+      
+      <strong>70%</strong> para <span class="highlight">RENATO FERRAZ</span>, meu advogado de confiança,<br>
+      <strong>20%</strong> para obras de caridade,<br>
+      <strong>10%</strong> para os funcionários do hotel.<br><br>
+      
+      <span style="font-size: 0.8rem; font-style: italic;">
+        Data: 15 de outubro de 2024<br>
+        Assinatura: Victor Mendes
+      </span>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">🔐 Clave de Decodificação</div>
+    <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+      As palavras tachadas seguem um padrão: cada letra foi substituída pela próxima no alfabeto.<br>
+      <strong>Exemplo: A=B, B=C, Z=A</strong>
+    </p>
+    <table class="table-puzzle">
+      <tr>
+        <td>A→B</td><td>B→C</td><td>C→D</td><td>D→E</td><td>E→F</td><td>F→G</td><td>H→I</td>
+      </tr>
+      <tr>
+        <td>G→H</td><td>H→I</td><td>I→J</td><td>J→K</td><td>K→L</td><td>L→M</td><td>M→N</td>
+      </tr>
+      <tr>
+        <td>N→O</td><td>O→P</td><td>P→Q</td><td>Q→R</td><td>R→S</td><td>S→T</td><td>T→U</td>
+      </tr>
+      <tr>
+        <td>U→V</td><td>V→W</td><td>W→X</td><td>X→Y</td><td>Y→Z</td><td>Z→A</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Decodifique as palavras tachadas usando a clave:</strong><br><br>
+      <strong>Primeiro nome do beneficiário: ______________</strong><br>
+      <strong>Último nome do beneficiário: ______________</strong><br><br>
+      <em>Esse nome foi substituído no testamento por outro nome codificado.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE B: REGISTRO DE ACESSO -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE B</h1>
+    <div class="case-name">Caso Hotel — Registros de Acesso</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Estes são os registros de acesso eletrônico das suítes do 15º andar.
+    A suite do Conde Victor era a 1501. Analise os dados para encontrar o último acesso.
+  </div>
+
+  <table class="table-puzzle">
+    <tr>
+      <th>Horário</th>
+      <th>Suite</th>
+      <th>Hóspede</th>
+      <th>Tipo de Acesso</th>
+    </tr>
+    <tr>
+      <td>14:30</td>
+      <td>1501</td>
+      <td>Victor Mendes</td>
+      <td>Entrada (chave física)</td>
+    </tr>
+    <tr>
+      <td>18:45</td>
+      <td>1501</td>
+      <td>Beatriz Mendes</td>
+      <td>Entrada (chave eletrônica)</td>
+    </tr>
+    <tr>
+      <td>19:20</td>
+      <td>1501</td>
+      <td>Beatriz Mendes</td>
+      <td>Saída</td>
+    </tr>
+    <tr>
+      <td>21:15</td>
+      <td>1501</td>
+      <td>Renato Ferraz</td>
+      <td>Entrada (chave eletrônica)</td>
+    </tr>
+    <tr>
+      <td>21:45</td>
+      <td>1501</td>
+      <td>Renato Ferraz</td>
+      <td>Saída</td>
+    </tr>
+    <tr>
+      <td>22:30</td>
+      <td>1501</td>
+      <td>Victor Mendes</td>
+      <td>Entrada (chave física)</td>
+    </tr>
+    <tr>
+      <td>23:42</td>
+      <td>1501</td>
+      <td>???</td>
+      <td>Entrada (chave mestra)</td>
+    </tr>
+    <tr>
+      <td>00:15</td>
+      <td>1501</td>
+      <td>Victor Mendes</td>
+      <td>Entrada (chave física)</td>
+    </tr>
+  </table>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time">23:30</div>
+      <div class="event">Falha nas<br>câmeras</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:42</div>
+      <div class="event">Último<br>acesso</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">00:17</div>
+      <div class="event">Falha<br>resolvida</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">07:15</div>
+      <div class="event">Corpo<br>encontrado</div>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Qual foi o ÚLTIMO horário de acesso registrado na suite 1501 na noite do crime?</strong><br><br>
+      <strong>Horário: ________</strong><br><br>
+      <em>Este horário é crucial para determinar quem esteve na suíte por último.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE C: ANÁLISE DE INICIAIS -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE C</h1>
+    <div class="case-name">Caso Hotel — Análise de Iniciais</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Nos registros da empresa de Victor Mendes, foi encontrada uma lista de profissionais
+    com códigos numéricos. Use as iniciais R.F. para decodificar a profissão.
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📄 Registros Corporativos — Lista de Profissionais</div>
+    <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+      Na pasta de Victor Mendes, havia uma lista com as iniciais de seus contatos profissionais.<br>
+      Para cada par de iniciais, some as posições no alfabeto para obter um código:<br><br>
+      <strong>Exemplo:</strong> C.L. → C=3, L=12 → 3+12 = 15<br>
+      <strong>Profissão #15:</strong> CHEFE DE COZINHA
+    </p>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">🔐 Tabela de Posições do Alfabeto</div>
+    <table class="table-puzzle">
+      <tr>
+        <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th>
+      </tr>
+      <tr>
+        <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td>
+      </tr>
+      <tr>
+        <th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th>
+      </tr>
+      <tr>
+        <td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="document">
+    <div class="document-title">📋 Lista de Códigos</div>
+    <table class="table-puzzle">
+      <tr>
+        <th>Código</th>
+        <th>Profissão</th>
+        <th>Iniciais</th>
+      </tr>
+      <tr><td>14</td><td>MÉDICO</td><td>—</td></tr>
+      <tr><td>15</td><td>CHEFE DE COZINHA</td><td>C.L.</td></tr>
+      <tr><td>16</td><td>CONTADOR</td><td>—</td></tr>
+      <tr><td>17</td><td>ENFERMEIRO(A)</td><td>—</td></tr>
+      <tr><td>18</td><td>SEGURANÇA</td><td>—</td></tr>
+      <tr><td>19</td><td>TÉCNICO</td><td>—</td></tr>
+      <tr><td>20</td><td>RECEPCIONISTA</td><td>—</td></tr>
+      <tr><td>21</td><td>GOVERNANTA</td><td>—</td></tr>
+      <tr><td>22</td><td>PORTEIRO</td><td>—</td></tr>
+      <tr><td>23</td><td>DIRETOR</td><td>—</td></tr>
+      <tr><td>24</td><td>ADVOGADO</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Cálculo das Iniciais R.F.</div>
+    <div class="puzzle-content">
+      <strong>Passo 1:</strong> Encontre a posição de cada letra<br><br>
+      R = <strong>18ª</strong> letra do alfabeto<br>
+      F = <strong>6ª</strong> letra do alfabeto<br><br>
+      
+      <strong>Passo 2:</strong> Some os valores<br><br>
+      18 + 6 = <strong>24</strong><br><br>
+      
+      <strong>Passo 3:</strong> Consulte a tabela de códigos<br><br>
+      <strong>Código 24 = ADVOGADO</strong>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Qual é a profissão de R.F.?</strong><br><br>
+      <strong>Resposta: ______________</strong><br><br>
+      <em>Esta pessoa foi vista com Victor na noite do crime.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE D: DNA -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE D</h1>
+    <div class="case-name">Caso Hotel — Laudo de Perícia</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Este laudo contém os perfis de DNA encontrados na cena do crime.
+    Compare com os registros do hotel para identificar as pessoas.
+  </div>
+
+  <div class="dna-box">
+    <div class="document-title">🧬 LAUDO PERICIAL — DNA</div>
+    <p style="font-size: 0.85rem; margin-bottom: 1rem;">
+      <strong>Amostras coletadas na Suíte 1501, Hotel Grand Riviera:</strong>
+    </p>
+    
+    <div class="dna-profile">
+      <div class="dna-item">
+        <div class="label">PERFIL 1</div>
+        <div class="blood">🩸</div>
+        <div style="font-size: 0.8rem; margin-top: 0.5rem;">Tipo: AB<br>No hotel desde: 2019</div>
+      </div>
+      <div class="dna-item">
+        <div class="label">PERFIL 2</div>
+        <div class="blood">🩸</div>
+        <div style="font-size: 0.8rem; margin-top: 0.5rem;">Tipo: A<br>No hotel desde: 2019</div>
+      </div>
+      <div class="dna-item">
+        <div class="label">PERFIL 3</div>
+        <div class="blood">🩸</div>
+        <div style="font-size: 0.8rem; margin-top: 0.5rem;">Tipo: O<br>Primeira visita</div>
+      </div>
+    </div>
+  </div>
+
+  <table class="table-puzzle">
+    <tr>
+      <th>Nome</th>
+      <th>Tipo Sanguíneo</th>
+      <th>No Hotel Desde</th>
+      <th>Observação</th>
+    </tr>
+    <tr>
+      <td>Victor Mendes</td>
+      <td>AB</td>
+      <td>Proprietário</td>
+      <td>Vítima</td>
+    </tr>
+    <tr>
+      <td>Beatriz Mendes</td>
+      <td>A</td>
+      <td>2019</td>
+      <td>Hóspede frequente</td>
+    </tr>
+    <tr>
+      <td>Carlos Lima</td>
+      <td>O</td>
+      <td>2018</td>
+      <td>Hóspede frequente</td>
+    </tr>
+    <tr>
+      <td>Renato Ferraz</td>
+      <td>O</td>
+      <td>2024</td>
+      <td>Novo advogado</td>
+    </tr>
+    <tr>
+      <td>Fátíma Rodrigues</td>
+      <td>B</td>
+      <td>1994</td>
+      <td>Funcionária</td>
+    </tr>
+    <tr>
+      <td>Chef Kwan Lee</td>
+      <td>AB</td>
+      <td>2020</td>
+      <td>Restaurante</td>
+    </tr>
+  </table>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta do Puzzle</div>
+    <div class="puzzle-content">
+      <strong>Qual perfil de DNA NÃO estava registrado no banco de dados do hotel?</strong><br><br>
+      O perfil 3 foi encontrado na cena do crime. Mas foi confirmado que ele:<br>
+      • Está no banco de dados corporativo<br>
+      • Trabalha há menos de 1 ano para Victor<br><br>
+      <strong>Nome correspondente ao Perfil 3: ______________</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ENVELOPE E: ENIGMA FINAL -->
+<div class="page">
+  <div class="envelope-header">
+    <h1>📧 ENVELOPE E</h1>
+    <div class="case-name">Caso Hotel — Análise da Fuga</div>
+  </div>
+
+  <div class="instructions">
+    <strong>⚠️ INSTRUÇÕES:</strong> Use TODAS as pistas coletadas para determinar a rota de fuga do assassino.
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time">23:00</div>
+      <div class="event">Victor vai<br>para suite</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:08</div>
+      <div class="event">Ligação<br>"fumaça"</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:30</div>
+      <div class="event">Câmeras<br>falham</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:42</div>
+      <div class="event">Acesso à<br>suite</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:51</div>
+      <div class="event">Saída do<br>edifício</div>
+    </div>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">🚪 Opções de Saída do Edifício</div>
+    <div class="exit-options">
+      <div class="exit-option">
+        <div class="letter">A</div>
+        <div class="desc">PORTARIA PRINCIPAL<br> cameras: OK<br> recepção: lotada</div>
+      </div>
+      <div class="exit-option">
+        <div class="letter">B</div>
+        <div class="desc">ESTACIONAMENTO<br> cameras: cego<br> 2 carros presentes</div>
+      </div>
+      <div class="exit-option">
+        <div class="letter">C</div>
+        <div class="desc">SERVIÇO DE QUARTO<br> cameras: OK<br> porteiro: documentação</div>
+      </div>
+      <div class="exit-option">
+        <div class="letter">D</div>
+        <div class="desc">ESCADA DE EMERGÊNCIA<br> cameras: cego<br> saída para beco</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enigma-box">
+    <h3>🔍 Análise das Pistas</h3>
+    <ul style="font-size: 0.85rem; margin-left: 1.5rem; line-height: 1.8;">
+      <li>A ligação sobre "fumaça" desviou a atenção da segurança</li>
+      <li>A câmera do beco de serviço registrou uma figura às 23:51</li>
+      <li>O assassino saiu <strong>sem ser identificado</strong></li>
+      <li>Ele conhecia os pontos cegos das câmeras</li>
+    </ul>
+  </div>
+
+  <div class="puzzle-box">
+    <div class="puzzle-title">📋 Pergunta Final</div>
+    <div class="puzzle-content">
+      <strong>Por qual saída o assassino saiu do edifício?</strong><br><br>
+      <em>Analise: qual opção permite sair sem ser visto pelas câmeras?</em><br><br>
+      <strong>Resposta: (A) Portaria Principal | (B) Estacionamento | (C) Serviço | (D) Escada de Emergência</strong>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
